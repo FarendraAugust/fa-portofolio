@@ -3,7 +3,9 @@ import {
 	siCloudflare,
 	siD3,
 	siDocker,
+	siExpo,
 	siFigma,
+	siFlutter,
 	siGithub,
 	siGithubactions,
 	siGreensock,
@@ -67,6 +69,8 @@ const icons: Record<string, IconData> = {
 	Terraform: siTerraform,
 	Nginx: siNginx,
 	Cloudflare: siCloudflare,
+	Expo: siExpo,
+	Flutter: siFlutter,
 };
 
 export function getIcon(name: string): IconData | null {

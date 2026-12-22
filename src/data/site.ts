@@ -21,8 +21,8 @@ export const site = {
 	name: 'Fariskha Agustino Farendra',
 	initials: 'FAF',
 	email: 'hello@fariskha.dev',
-	location: { id: 'Jakarta, Indonesia', en: 'Jakarta, Indonesia' } as L,
-	role: { id: 'Web Developer & DevOps', en: 'Web Developer & DevOps' } as L,
+	location: { id: 'Tulungagung, Jawa Timur', en: 'Tulungagung, East Java' } as L,
+	role: { id: 'Web & Mobile Developer · DevOps', en: 'Web & Mobile Developer · DevOps' } as L,
 
 	nav: [
 		{ href: '#about', label: { id: 'Tentang', en: 'About' } as L },
@@ -37,8 +37,8 @@ export const site = {
 		line1: { id: 'Bangun web', en: 'Build web' } as L,
 		line2: { id: 'yang hidup.', en: 'that lives.' } as L,
 		desc: {
-			id: 'Saya merancang dan membangun antarmuka web yang cepat, aksesibel, dan terasa menyenangkan dipakai.',
-			en: 'I design and build fast, accessible web interfaces that feel good to use.',
+			id: 'Saya membangun website dan aplikasi mobile, lalu merawat deploy-nya dengan praktik DevOps. Berbasis di Tulungagung, Jawa Timur.',
+			en: 'I build websites and mobile apps, then keep them shipping with DevOps practice. Based in Tulungagung, East Java.',
 		} as L,
 		cta: { id: 'Lihat karya', en: 'See work' } as L,
 		cta2: { id: 'Hubungi saya', en: 'Contact me' } as L,
@@ -50,10 +50,10 @@ export const site = {
 		eyebrow: { id: 'Tentang', en: 'About' } as L,
 		title: { id: 'Detail kecil, rasa besar.', en: 'Small details, big feel.' } as L,
 		body: {
-			id: 'Developer yang peduli pada detail: tipografi, gerak, dan performa. Saya suka membuat halaman yang terasa ringan tapi berkarakter. Placeholder: ganti teks ini dengan cerita kamu di src/data/site.ts.',
-			en: 'A developer who cares about the details: typography, motion, and performance. I like making pages that feel light but have character. Placeholder: replace this text with your story in src/data/site.ts.',
+			id: 'Developer asal Tulungagung, Jawa Timur. Saya mengerjakan web dan mobile, lalu menangani CI/CD, container, server, dan monitoring. Saya suka halaman yang ringan, jelas, dan berkarakter.',
+			en: 'Developer from Tulungagung, East Java. I work on web and mobile, then handle CI/CD, containers, servers, and monitoring. I like pages that are light, clear, and full of character.',
 		} as L,
-		note: { id: '5 tahun membuat produk digital', en: '5 years building digital products' } as L,
+		note: { id: 'Web · Mobile · DevOps', en: 'Web · Mobile · DevOps' } as L,
 	},
 
 	journey: {
@@ -68,29 +68,29 @@ export const site = {
 			{
 				type: 'work',
 				period: '2024 — Sekarang',
-				title: { id: 'Senior Frontend Engineer', en: 'Senior Frontend Engineer' } as L,
+				title: { id: 'DevOps Engineer', en: 'DevOps Engineer' } as L,
 				org: 'Studio Placeholder',
 				desc: {
-					id: 'Memimpin pembangunan design system dan halaman marketing. Fokus pada performa dan aksesibilitas.',
-					en: 'Led the design system and marketing pages. Focused on performance and accessibility.',
+					id: 'Mengelola pipeline deploy, container, dan monitoring. Fokus pada rilis yang aman dan bisa diulang.',
+					en: 'Managed deploy pipelines, containers, and monitoring. Focused on safe, repeatable releases.',
 				} as L,
-				tags: ['Astro', 'TypeScript', 'GSAP'],
+				tags: ['Docker', 'Kubernetes', 'GitHub Actions'],
 			},
 			{
 				type: 'work',
 				period: '2022 — 2024',
-				title: { id: 'Frontend Developer', en: 'Frontend Developer' } as L,
+				title: { id: 'Web & Mobile Developer', en: 'Web & Mobile Developer' } as L,
 				org: 'Agency Placeholder',
 				desc: {
-					id: 'Membangun puluhan landing page dan aplikasi internal untuk klien lokal.',
-					en: 'Built dozens of landing pages and internal apps for local clients.',
+					id: 'Membangun website dan aplikasi mobile untuk klien lokal.',
+					en: 'Built websites and mobile apps for local clients.',
 				} as L,
-				tags: ['React', 'Tailwind', 'Node.js'],
+				tags: ['Astro', 'React', 'Flutter'],
 			},
 			{
 				type: 'work',
 				period: '2020 — 2022',
-				title: { id: 'Freelance Web Developer', en: 'Freelance Web Developer' } as L,
+				title: { id: 'Freelance Developer', en: 'Freelance Developer' } as L,
 				org: 'Mandiri',
 				desc: {
 					id: 'Mengerjakan website UMKM, portfolio, dan toko online kecil.',
@@ -148,10 +148,10 @@ export const site = {
 			},
 			{
 				icon: 'code',
-				title: { id: 'Pengembangan Web', en: 'Web Development' } as L,
+				title: { id: 'Web & Mobile', en: 'Web & Mobile' } as L,
 				desc: {
-					id: 'Website cepat dan aksesibel dengan Astro, React, atau TypeScript.',
-					en: 'Fast, accessible websites with Astro, React, or TypeScript.',
+					id: 'Website Astro/React dan aplikasi mobile Expo/Flutter.',
+					en: 'Astro/React websites and Expo/Flutter mobile apps.',
 				} as L,
 			},
 			{
@@ -183,6 +183,8 @@ export const site = {
 			'Terraform',
 			'Nginx',
 			'Cloudflare',
+			'Expo',
+			'Flutter',
 		],
 	},
 
@@ -266,27 +268,27 @@ export const site = {
 				slug: 'notes-app',
 				featured: true,
 				no: '03',
-				title: { id: 'Aplikasi Catatan', en: 'Notes App' } as L,
+				title: { id: 'Aplikasi Catatan Mobile', en: 'Mobile Notes App' } as L,
 				desc: {
-					id: 'Catatan offline-first dengan pencarian instan.',
-					en: 'Offline-first notes with instant search.',
+					id: 'Catatan offline-first di Android dan iOS.',
+					en: 'Offline-first notes on Android and iOS.',
 				} as L,
-				tags: ['Svelte', 'SQLite', 'PWA'],
+				tags: ['Expo', 'SQLite', 'PWA'],
 				year: '2025',
 				client: 'Personal Project',
 				role: { id: 'Designer & Developer', en: 'Designer & Developer' } as L,
-				stack: ['Svelte', 'SQLite', 'PWA', 'Vite'],
+				stack: ['Expo', 'SQLite', 'TypeScript', 'PWA'],
 				problem: {
-					id: 'Butuh catatan yang tetap jalan tanpa internet dan cepat dicari.',
-					en: 'Needed notes that work offline and stay fast to search.',
+					id: 'Butuh catatan yang tetap jalan tanpa internet di HP dan cepat dicari.',
+					en: 'Needed notes that work offline on a phone and stay fast to search.',
 				} as L,
 				solution: {
-					id: 'Penyimpanan lokal SQLite, indeks pencarian, dan sinkronisasi opsional.',
-					en: 'Local SQLite storage, a search index, and optional sync.',
+					id: 'Aplikasi Expo dengan penyimpanan lokal SQLite, indeks pencarian, dan sinkronisasi opsional.',
+					en: 'An Expo app with local SQLite storage, a search index, and optional sync.',
 				} as L,
 				result: {
-					id: 'Pencarian di bawah 20 ms untuk 10.000 catatan.',
-					en: 'Search under 20 ms for 10,000 notes.',
+					id: 'Pencarian di bawah 20 ms untuk 10.000 catatan di perangkat.',
+					en: 'Search under 20 ms for 10,000 notes on device.',
 				} as L,
 				metrics: [
 					{ value: '<20 ms', label: { id: 'Waktu pencarian', en: 'Search time' } as L },
