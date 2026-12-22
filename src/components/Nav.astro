@@ -13,7 +13,7 @@ const href = (target: string) => (home ? target : `/${target}`);
 	class="site-header fixed inset-x-0 top-0 z-50 py-[18px] transition-[padding] duration-300 [view-transition-name:site-header] data-[scrolled=true]:py-2.5"
 >
 	<div
-		class="nav group mx-auto flex w-[calc(100%-2rem)] max-w-[1120px] items-center justify-between gap-4 rounded-full border-2 border-ink bg-surface py-2 pl-[18px] pr-2.5 shadow-hard-sm"
+		class="nav group mx-auto flex w-[calc(100%-2rem)] max-w-[1120px] min-w-0 items-center justify-between gap-2 rounded-full border-2 border-ink bg-surface py-2 pl-4 pr-2 shadow-hard-sm sm:gap-4 sm:pl-[18px] sm:pr-2.5"
 		data-nav
 	>
 		<a class="nav__logo group/logo font-display text-[21px] font-bold tracking-tight no-underline" href={home ? '#top' : '/'} aria-label={site.name}>
@@ -41,11 +41,11 @@ const href = (target: string) => (home ? target : `/${target}`);
 			}
 		</nav>
 
-		<div class="flex items-center gap-2">
+		<div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
 			<div class="inline-flex rounded-full border-2 border-ink bg-surface p-[3px] shadow-hard-sm" role="group" aria-label="Language">
 				<button
 					type="button"
-					class="rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold text-muted transition-colors aria-pressed:bg-ink aria-pressed:text-paper"
+					class="rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold text-muted transition-colors aria-pressed:bg-ink aria-pressed:text-paper sm:px-2.5"
 					data-lang-btn="id"
 					aria-pressed="false">ID</button
 				>
@@ -59,7 +59,7 @@ const href = (target: string) => (home ? target : `/${target}`);
 
 			<button
 				type="button"
-				class="grid size-[38px] place-items-center rounded-full border-2 border-ink bg-surface text-ink shadow-hard-sm transition-transform hover:-translate-y-px hover:rotate-[-12deg] hover:text-saw-yellow"
+				class="grid size-9 place-items-center rounded-full border-2 border-ink bg-surface text-ink shadow-hard-sm transition-transform hover:-translate-y-px hover:rotate-[-12deg] hover:text-saw-yellow sm:size-[38px]"
 				data-theme-btn
 				aria-label="Ganti tema terang atau gelap"
 				aria-pressed="false"
@@ -93,7 +93,7 @@ const href = (target: string) => (home ? target : `/${target}`);
 
 			<button
 				type="button"
-				class="nav__burger flex size-[38px] flex-col items-center justify-center gap-[5px] rounded-xl border-2 border-ink bg-surface shadow-hard-sm lg:hidden"
+				class="nav__burger flex size-9 flex-col items-center justify-center gap-[5px] rounded-xl border-2 border-ink bg-surface shadow-hard-sm sm:size-[38px] lg:hidden"
 				data-menu-btn
 				aria-expanded="false"
 				aria-controls="primary-nav"
