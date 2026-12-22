@@ -65,6 +65,13 @@
 	[data-notation] {
 		position: relative;
 	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.has-cursor,
+		.has-cursor * {
+			cursor: none !important;
+		}
+	}
 }
 
 @keyframes spark-spin {

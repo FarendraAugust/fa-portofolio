@@ -178,6 +178,25 @@ window.addEventListener('load', () => ScrollTrigger.refresh());
 function bootExtras() {
 	initNotations();
 
+	const galleryViewport = document.querySelector<HTMLElement>('[data-gallery-viewport]');
+	const galleryProgress = document.querySelector<HTMLElement>('[data-gallery-progress]');
+	const galleryCounter = document.querySelector<HTMLElement>('[data-gallery-counter]');
+	const galleryTotal = Number(galleryViewport?.dataset.galleryTotal ?? 0);
+
+	if (galleryViewport && galleryProgress) {
+		const updateGalleryProgress = () => {
+			const max = galleryViewport.scrollWidth - galleryViewport.clientWidth;
+			const ratio = max > 0 ? galleryViewport.scrollLeft / max : 0;
+			galleryProgress.style.transform = `scaleX(${ratio})`;
+			if (galleryCounter && galleryTotal) {
+				const index = Math.min(galleryTotal, Math.round(ratio * (galleryTotal - 1)) + 1);
+				galleryCounter.textContent = String(index).padStart(2, '0');
+			}
+		};
+		galleryViewport.addEventListener('scroll', updateGalleryProgress, { passive: true });
+		updateGalleryProgress();
+	}
+
 	const idle = (fn: () => void) => {
 		const requestIdle = (
 			window as Window & {
@@ -397,29 +416,76 @@ function init() {
 			});
 		});
 
-		/* ---------- cursor glow + trail ---------- */
-		const glow = document.querySelector<HTMLElement>('[data-cursor-glow]');
-		if (glow) {
-			gsap.set(glow, { xPercent: -50, yPercent: -50 });
-			const gx = gsap.quickTo(glow, 'x', { duration: 0.6, ease: 'power3' });
-			const gy = gsap.quickTo(glow, 'y', { duration: 0.6, ease: 'power3' });
+		/* ---------- custom cursor ---------- */
+		const cursorMain = document.querySelector<HTMLElement>('[data-cursor-main]');
+		const cursorRing = document.querySelector<HTMLElement>('[data-cursor-ring]');
+		const cursorDots = Array.from(document.querySelectorAll<HTMLElement>('[data-cursor-dot]'));
 
-			const dots = Array.from(document.querySelectorAll<HTMLElement>('[data-cursor-dot]')).map((dot, i) => {
-				gsap.set(dot, { xPercent: -50, yPercent: -50 });
-				return {
-					x: gsap.quickTo(dot, 'x', { duration: 0.35 + i * 0.14, ease: 'power3' }),
-					y: gsap.quickTo(dot, 'y', { duration: 0.35 + i * 0.14, ease: 'power3' }),
-				};
+		if (cursorMain && cursorRing) {
+			gsap.set([cursorMain, cursorRing, ...cursorDots], { xPercent: -50, yPercent: -50 });
+
+			const mainX = gsap.quickTo(cursorMain, 'x', { duration: 0.12, ease: 'power3' });
+			const mainY = gsap.quickTo(cursorMain, 'y', { duration: 0.12, ease: 'power3' });
+			const ringX = gsap.quickTo(cursorRing, 'x', { duration: 0.45, ease: 'power3' });
+			const ringY = gsap.quickTo(cursorRing, 'y', { duration: 0.45, ease: 'power3' });
+			const dotSetters = cursorDots.map((dot, i) => ({
+				x: gsap.quickTo(dot, 'x', { duration: 0.25 + i * 0.12, ease: 'power3' }),
+				y: gsap.quickTo(dot, 'y', { duration: 0.25 + i * 0.12, ease: 'power3' }),
+			}));
+
+			let hovering = false;
+			let pressed = false;
+
+			const paintRing = () => {
+				gsap.to(cursorRing, {
+					scale: pressed ? 0.85 : hovering ? 1.7 : 1,
+					backgroundColor: hovering ? 'rgb(250 174 43 / 0.14)' : 'transparent',
+					duration: 0.3,
+					ease: 'power2.out',
+					overwrite: 'auto',
+				});
+				gsap.to(cursorMain, {
+					scale: pressed ? 0.7 : hovering ? 1.4 : 1,
+					duration: 0.3,
+					overwrite: 'auto',
+				});
+			};
+
+			window.addEventListener('mousemove', (event) => {
+				document.body.classList.add('has-cursor');
+				mainX(event.clientX);
+				mainY(event.clientY);
+				ringX(event.clientX);
+				ringY(event.clientY);
+				dotSetters.forEach((dot) => {
+					dot.x(event.clientX);
+					dot.y(event.clientY);
+				});
 			});
 
-			window.addEventListener('mousemove', (e) => {
-				document.body.classList.add('has-cursor');
-				gx(e.clientX);
-				gy(e.clientY);
-				dots.forEach((dot) => {
-					dot.x(e.clientX);
-					dot.y(e.clientY);
+			document
+				.querySelectorAll<HTMLElement>('a, button, [data-magnetic], [data-tilt], input, select, textarea')
+				.forEach((el) => {
+					el.addEventListener('mouseenter', () => {
+						hovering = true;
+						paintRing();
+					});
+					el.addEventListener('mouseleave', () => {
+						hovering = false;
+						paintRing();
+					});
 				});
+
+			window.addEventListener('mousedown', () => {
+				pressed = true;
+				paintRing();
+			});
+			window.addEventListener('mouseup', () => {
+				pressed = false;
+				paintRing();
+			});
+			document.addEventListener('mouseleave', () => {
+				document.body.classList.remove('has-cursor');
 			});
 		}
 	}
@@ -568,33 +634,43 @@ function init() {
 		});
 	});
 
-	/* ---------- gallery horizontal scroll ---------- */
-	const gallerySection = document.querySelector<HTMLElement>('[data-gallery]');
+	/* ---------- gallery horizontal pin ---------- */
+	const galleryPin = document.querySelector<HTMLElement>('[data-gallery-pin]');
 	const galleryTrack = document.querySelector<HTMLElement>('[data-gallery-track]');
 	const galleryViewport = document.querySelector<HTMLElement>('[data-gallery-viewport]');
+	const galleryProgress = document.querySelector<HTMLElement>('[data-gallery-progress]');
+	const galleryCounter = document.querySelector<HTMLElement>('[data-gallery-counter]');
 
-	if (gallerySection && galleryTrack) {
+	if (galleryPin && galleryTrack && galleryViewport) {
 		const galleryMedia = gsap.matchMedia();
-		galleryMedia.add('(min-width: 1024px)', () => {
-			const distance = () =>
-				Math.max(0, galleryTrack.scrollWidth - (galleryViewport?.clientWidth ?? window.innerWidth));
+		galleryMedia.add('(min-width: 1024px) and (min-height: 640px)', () => {
+			const total = Number(galleryViewport.dataset.galleryTotal ?? 0);
+			const distance = () => Math.max(0, galleryTrack.scrollWidth - galleryViewport.clientWidth);
+			galleryViewport.style.overflowX = 'hidden';
 
 			const timeline = gsap.timeline({
 				scrollTrigger: {
-					trigger: gallerySection,
-					start: 'top top',
+					trigger: galleryPin,
+					start: 'top 84px',
 					end: () => `+=${distance()}`,
 					pin: true,
 					scrub: 1,
-					invalidateOnRefresh: true,
 					anticipatePin: 1,
+					invalidateOnRefresh: true,
+					onUpdate: (self) => {
+						if (!galleryCounter || !total) return;
+						const index = Math.min(total, Math.round(self.progress * (total - 1)) + 1);
+						galleryCounter.textContent = String(index).padStart(2, '0');
+					},
 				},
 			});
 
 			timeline.to(galleryTrack, { x: () => -distance(), ease: 'none' }, 0);
+			if (galleryProgress) timeline.to(galleryProgress, { scaleX: 1, ease: 'none' }, 0);
 
-			const progress = document.querySelector<HTMLElement>('[data-gallery-progress]');
-			if (progress) timeline.to(progress, { scaleX: 1, ease: 'none' }, 0);
+			return () => {
+				galleryViewport.style.overflowX = '';
+			};
 		});
 	}
 

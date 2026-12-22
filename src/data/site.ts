@@ -400,6 +400,7 @@ export const site = {
 			en: 'The latest summary from school, organizations, work, to now.',
 		} as L,
 		more: { id: 'Lihat semua galeri', en: 'More gallery' } as L,
+		hint: { id: 'Geser untuk cerita', en: 'Scroll for stories' } as L,
 		previewLimit: 10,
 		items: [
 			{

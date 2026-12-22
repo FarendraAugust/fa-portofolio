@@ -12,7 +12,7 @@ const items = [...site.gallery.items]
 	.slice(0, site.gallery.previewLimit);
 ---
 
-<section class="gallery relative overflow-hidden py-[clamp(72px,11vw,140px)]" id="gallery" data-gallery>
+<section class="gallery relative py-[clamp(88px,13vw,170px)]" id="gallery" data-gallery>
 	<div class="mx-auto w-full max-w-[1120px] px-5 sm:px-6 lg:px-10" data-reveal>
 		<span
 			class="inline-flex items-center rounded-full border-2 border-ink bg-saw-yellow px-3 py-[5px] font-mono text-[11.5px] font-semibold uppercase tracking-[0.08em] text-ink-soft shadow-[2px_2px_0_var(--ink-soft)]"
@@ -22,27 +22,38 @@ const items = [...site.gallery.items]
 			{t(site.gallery.title, lang)}
 		</h2>
 		<p class="mt-4 max-w-[52ch] text-muted">{t(site.gallery.desc, lang)}</p>
-	</div>
-
-	<div
-		class="mt-10 overflow-x-auto pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-		data-gallery-viewport
-	>
-		<div class="flex w-max items-start gap-6 px-5 sm:px-6 lg:px-10" data-gallery-track>
-			{items.map((item, index) => <GalleryCard item={item} index={index} lang={lang} />)}
-		</div>
-	</div>
-
-	<div class="mx-auto mt-8 flex w-full max-w-[1120px] flex-wrap items-center justify-between gap-4 px-5 sm:px-6 lg:px-10">
-		<div class="hidden h-1.5 flex-1 overflow-hidden rounded-full bg-ink/15 lg:block">
-			<span class="block h-full w-full origin-left scale-x-0 rounded-full bg-ink" data-gallery-progress></span>
-		</div>
-		<a
-			class="ml-auto inline-flex items-center gap-2 rounded-full border-2 border-ink bg-surface px-5 py-2.5 font-display text-sm font-semibold text-ink shadow-hard-sm transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-mint hover:shadow-hard active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
-			href={`/${lang}/gallery/`}
+		<span
+			class="mt-5 inline-flex rotate-[-3deg] items-center gap-2 rounded-full border-2 border-ink bg-mint px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-soft shadow-[2px_2px_0_var(--ink-soft)]"
 		>
-			{t(site.gallery.more, lang)}
+			{t(site.gallery.hint, lang)}
 			<span aria-hidden="true">→</span>
-		</a>
+		</span>
+	</div>
+
+	<div class="relative" data-gallery-pin>
+		<div
+			class="mt-10 overflow-x-auto pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+			data-gallery-viewport
+			data-gallery-total={items.length}
+		>
+			<div class="flex w-max items-start gap-6 px-5 pt-8 sm:px-6 lg:px-10" data-gallery-track>
+				{items.map((item, index) => <GalleryCard item={item} index={index} lang={lang} />)}
+			</div>
+		</div>
+
+		<div class="mx-auto mt-8 flex w-full max-w-[1120px] flex-wrap items-center gap-4 px-5 sm:px-6 lg:px-10">
+			<span class="font-display text-sm font-bold tabular-nums text-ink" data-gallery-counter>01</span>
+			<span class="text-xs text-muted">/ {String(items.length).padStart(2, '0')}</span>
+			<div class="h-1.5 min-w-32 flex-1 overflow-hidden rounded-full bg-ink/15">
+				<span class="block h-full w-full origin-left scale-x-0 rounded-full bg-ink" data-gallery-progress></span>
+			</div>
+			<a
+				class="ml-auto inline-flex items-center gap-2 rounded-full border-2 border-ink bg-surface px-5 py-2.5 font-display text-sm font-semibold text-ink shadow-hard-sm transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-mint hover:shadow-hard active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
+				href={`/${lang}/gallery/`}
+			>
+				{t(site.gallery.more, lang)}
+				<span aria-hidden="true">→</span>
+			</a>
+		</div>
 	</div>
 </section>

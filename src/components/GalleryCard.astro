@@ -24,7 +24,7 @@ const ratios = {
 <article
 	class:list={[
 		'group rounded-[28px] border-2 border-ink bg-surface p-4 shadow-pop transition-shadow duration-300 hover:shadow-hard',
-		fluid ? 'w-full' : 'w-[min(78vw,360px)] shrink-0 lg:w-[420px]',
+		fluid ? 'w-full' : 'w-[min(78vw,320px)] shrink-0 lg:w-[340px] xl:w-[360px]',
 		tilt && tilts[index % tilts.length],
 		className,
 	]}
@@ -34,6 +34,7 @@ const ratios = {
 			'relative grid place-items-center overflow-hidden rounded-[20px] border-2 border-ink',
 			tints[index % tints.length],
 			ratios[item.ratio],
+			'lg:h-[260px] lg:aspect-auto',
 			item.fit === 'contain' ? 'p-6' : 'p-0',
 		]}
 	>
@@ -44,7 +45,7 @@ const ratios = {
 		<img
 			class:list={[
 				'transition-transform duration-700 group-hover:scale-105',
-				item.fit === 'contain' ? 'max-h-[70%] max-w-[70%] rounded-full object-contain' : 'h-full w-full object-cover',
+				item.fit === 'contain' ? 'max-h-[70%] max-w-[70%] object-contain' : 'h-full w-full object-contain',
 			]}
 			src={item.image}
 			alt={t(item.title, lang)}
