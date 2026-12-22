@@ -1,0 +1,58 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Nav from '../../../components/Nav.astro';
+import Footer from '../../../components/Footer.astro';
+import CursorGlow from '../../../components/CursorGlow.astro';
+import GalleryCard from '../../../components/GalleryCard.astro';
+import { langs, site, t, type Lang } from '../../../data/site';
+
+export function getStaticPaths() {
+	return langs.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const items = [...site.gallery.items].sort((a, b) => b.date.localeCompare(a.date));
+---
+
+<Layout
+	lang={lang}
+	title={`${t(site.gallery.title, lang)} — ${site.name}`}
+	description={t(site.gallery.desc, lang)}
+>
+	<Nav lang={lang} home={false} />
+
+	<main class="relative z-[1] pt-[132px]" id="top">
+		<section class="py-[clamp(48px,8vw,96px)]">
+			<div class="mx-auto w-full max-w-[1120px] px-5 sm:px-6 lg:px-10">
+				<a class="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-saw-yellow" href={`/${lang}/#gallery`}>
+					<span aria-hidden="true">←</span>
+					<span>{lang === 'id' ? 'Beranda' : 'Home'}</span>
+				</a>
+
+				<div class="mb-12 mt-8" data-reveal="left">
+					<span
+						class="inline-flex items-center rounded-full border-2 border-ink bg-saw-yellow px-3 py-[5px] font-mono text-[11.5px] font-semibold uppercase tracking-[0.08em] text-ink-soft shadow-[2px_2px_0_var(--ink-soft)]"
+						>{t(site.gallery.eyebrow, lang)}</span
+					>
+					<h1 class="mt-5 max-w-[16ch] font-display text-[clamp(40px,7vw,80px)] font-bold leading-[1.06] tracking-tight [text-wrap:balance]">
+						{t(site.gallery.title, lang)}
+					</h1>
+					<p class="mt-4 max-w-[52ch] text-muted">{t(site.gallery.desc, lang)}</p>
+				</div>
+
+				<div class="columns-1 gap-6 md:columns-2 xl:columns-3">
+					{
+						items.map((item, index) => (
+							<div class="mb-6 break-inside-avoid">
+								<GalleryCard item={item} index={index} lang={lang} fluid tilt={false} />
+							</div>
+						))
+					}
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<Footer lang={lang} />
+	<CursorGlow />
+</Layout>

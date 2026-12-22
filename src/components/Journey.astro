@@ -8,6 +8,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const { filters, items } = site.journey;
+const timeline = [...items].reverse();
 
 const accent = (type: string) =>
 	type === 'study' ? 'bg-mint' : type === 'org' ? 'bg-pink' : 'bg-saw-yellow';
@@ -63,7 +64,7 @@ const typeLabel = (type: string) =>
 			<span class="absolute bottom-1.5 left-1.5 top-1.5 w-[3px] origin-top rounded bg-ink" data-journey-line aria-hidden="true"
 			></span>
 			{
-				items.map((item, index) => (
+				timeline.map((item, index) => (
 					<div
 						class:list={[
 							`journey__item relative pb-7 last:pb-0 before:absolute before:left-[-32px] before:top-[26px] before:size-3 before:scale-[var(--dot-scale,1)] before:rounded-full before:border-[3px] before:border-paper before:shadow-[0_0_0_2px_var(--ink)] before:content-['']`,
