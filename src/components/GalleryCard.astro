@@ -44,7 +44,7 @@ const ratios = {
 		<img
 			class:list={[
 				'transition-transform duration-700 group-hover:scale-105',
-				item.fit === 'contain' ? 'max-h-[70%] max-w-[70%] object-contain' : 'h-full w-full object-cover',
+				item.fit === 'contain' ? 'max-h-[70%] max-w-[70%] rounded-full object-contain' : 'h-full w-full object-cover',
 			]}
 			src={item.image}
 			alt={t(item.title, lang)}
