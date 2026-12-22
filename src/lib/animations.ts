@@ -222,7 +222,7 @@ function bootExtras() {
 		idle(() => initLottie(el));
 	});
 
-	if (!reduceMotion) {
+	if (!reduceMotion && window.matchMedia('(min-width: 768px)').matches) {
 		const vantaElements = Array.from(document.querySelectorAll<HTMLElement>('[data-vanta]'));
 		if (vantaElements.length) {
 			const io = new IntersectionObserver(

@@ -45,7 +45,7 @@ const next = site.work.projects[(index + 1) % site.work.projects.length];
 			</header>
 
 			<div
-				class="relative grid aspect-video place-items-center overflow-hidden rounded-[32px] border-2 border-ink-soft bg-[linear-gradient(135deg,var(--c1),var(--c2))] p-[clamp(20px,5vw,64px)] shadow-pop"
+				class="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-[32px] border-2 border-ink-soft bg-[linear-gradient(135deg,var(--c1),var(--c2))] p-[clamp(20px,5vw,64px)] shadow-pop min-[721px]:aspect-video"
 				style={`--c1:${project.c1}; --c2:${project.c2}; view-transition-name: project-${project.slug};`}
 				data-reveal
 			>
@@ -61,7 +61,7 @@ const next = site.work.projects[(index + 1) % site.work.projects.length];
 				<Mock large class="relative z-[1] w-full max-w-[720px]" />
 			</div>
 
-			<dl class="mt-10 grid grid-cols-2 gap-6 border-y-2 border-ink py-8 min-[901px]:grid-cols-4">
+			<dl class="mt-10 grid grid-cols-1 gap-6 border-y-2 border-ink py-8 min-[480px]:grid-cols-2 min-[901px]:grid-cols-4">
 				<div>
 					<dt class="mb-1.5 text-xs uppercase tracking-[0.12em] text-muted" {...i18n(labels.role)}>{labels.role.id}</dt>
 					<dd class="font-display font-semibold" {...i18n(project.role)}>{project.role.id}</dd>
@@ -153,7 +153,10 @@ const next = site.work.projects[(index + 1) % site.work.projects.length];
 								>✦</span
 							>
 						</span>
-						<strong class="font-display text-[clamp(28px,5vw,48px)] tracking-tight transition-colors group-hover:text-blue" {...i18n(next.title)}>
+						<strong
+							class="break-words font-display text-[clamp(28px,5vw,48px)] tracking-tight transition-colors group-hover:text-blue"
+							{...i18n(next.title)}
+						>
 							{next.title.id}
 						</strong>
 					</span>
