@@ -568,6 +568,36 @@ function init() {
 		});
 	});
 
+	/* ---------- gallery horizontal scroll ---------- */
+	const gallerySection = document.querySelector<HTMLElement>('[data-gallery]');
+	const galleryTrack = document.querySelector<HTMLElement>('[data-gallery-track]');
+	const galleryViewport = document.querySelector<HTMLElement>('[data-gallery-viewport]');
+
+	if (gallerySection && galleryTrack) {
+		const galleryMedia = gsap.matchMedia();
+		galleryMedia.add('(min-width: 1024px)', () => {
+			const distance = () =>
+				Math.max(0, galleryTrack.scrollWidth - (galleryViewport?.clientWidth ?? window.innerWidth));
+
+			const timeline = gsap.timeline({
+				scrollTrigger: {
+					trigger: gallerySection,
+					start: 'top top',
+					end: () => `+=${distance()}`,
+					pin: true,
+					scrub: 1,
+					invalidateOnRefresh: true,
+					anticipatePin: 1,
+				},
+			});
+
+			timeline.to(galleryTrack, { x: () => -distance(), ease: 'none' }, 0);
+
+			const progress = document.querySelector<HTMLElement>('[data-gallery-progress]');
+			if (progress) timeline.to(progress, { scaleX: 1, ease: 'none' }, 0);
+		});
+	}
+
 	/* ---------- header state + progress ---------- */
 	const header = document.querySelector<HTMLElement>('.site-header');
 	if (header) {

@@ -1,0 +1,75 @@
+---
+import { site, t, type Lang } from '../data/site';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const tints = ['bg-mint', 'bg-pink', 'bg-saw-yellow', 'bg-peach', 'bg-green', 'bg-purple'];
+const tilts = ['-rotate-2', 'rotate-1', '-rotate-1', 'rotate-2', '-rotate-2', 'rotate-1'];
+---
+
+<section class="gallery relative overflow-hidden py-[clamp(72px,11vw,140px)]" id="gallery" data-gallery>
+	<div class="mx-auto w-full max-w-[1120px] px-5 sm:px-6 lg:px-10" data-reveal>
+		<span
+			class="inline-flex items-center rounded-full border-2 border-ink bg-saw-yellow px-3 py-[5px] font-mono text-[11.5px] font-semibold uppercase tracking-[0.08em] text-ink-soft shadow-[2px_2px_0_var(--ink-soft)]"
+			>{t(site.gallery.eyebrow, lang)}</span
+		>
+		<h2 class="mt-5 max-w-[16ch] font-display text-[clamp(36px,6vw,68px)] font-bold leading-[1.08] tracking-tight [text-wrap:balance]">
+			{t(site.gallery.title, lang)}
+		</h2>
+		<p class="mt-4 max-w-[52ch] text-muted">{t(site.gallery.desc, lang)}</p>
+	</div>
+
+	<div
+		class="mt-10 overflow-x-auto pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+		data-gallery-viewport
+	>
+		<div class="flex w-max gap-6 px-5 sm:px-6 lg:px-10" data-gallery-track>
+			{
+				site.gallery.items.map((item, index) => (
+					<article
+						class:list={[
+							'group w-[min(78vw,360px)] shrink-0 rounded-[28px] border-2 border-ink bg-surface p-4 shadow-pop transition-shadow duration-300 hover:shadow-hard lg:w-[420px]',
+							tilts[index % tilts.length],
+						]}
+					>
+						<div class:list={['relative grid aspect-[4/3] place-items-center overflow-hidden rounded-[20px] border-2 border-ink p-6', tints[index % tints.length]]}>
+							<span
+								class="absolute left-3 top-3 z-[1] rounded-full border-2 border-ink bg-surface px-2.5 py-0.5 font-mono text-[10px] font-semibold text-ink"
+								>{item.year}</span
+							>
+							<img
+								class:list={[
+									'transition-transform duration-700 group-hover:scale-105',
+									item.fit === 'contain' ? 'max-h-[70%] max-w-[70%] object-contain' : 'h-full w-full object-cover',
+								]}
+								src={item.image}
+								alt={t(item.title, lang)}
+								loading="lazy"
+							/>
+						</div>
+
+						<div class="px-1 pt-4 pb-1">
+							<div class="flex items-center justify-between gap-3">
+								<span
+									class="inline-flex rounded-full border border-ink bg-saw-yellow px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-soft"
+									>{t(item.tag, lang)}</span
+								>
+								<span class="font-display text-xs font-bold text-muted">{String(index + 1).padStart(2, '0')}</span>
+							</div>
+							<h3 class="mt-3 font-display text-[clamp(20px,3vw,26px)] leading-[1.15]">{t(item.title, lang)}</h3>
+							<p class="mt-2 text-sm leading-[1.7] text-muted">{t(item.story, lang)}</p>
+						</div>
+					</article>
+				))
+			}
+		</div>
+	</div>
+
+	<div class="mx-auto hidden h-1.5 w-full max-w-[1120px] overflow-hidden rounded-full bg-ink/15 px-5 sm:px-6 lg:block lg:px-10">
+		<span class="block h-full w-full origin-left scale-x-0 rounded-full bg-ink" data-gallery-progress></span>
+	</div>
+</section>

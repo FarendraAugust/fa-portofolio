@@ -32,6 +32,7 @@ export const site = {
 		{ href: '#journey', label: { id: 'Perjalanan', en: 'Journey' } as L },
 		{ href: '#services', label: { id: 'Layanan', en: 'Services' } as L },
 		{ href: '#work', label: { id: 'Karya', en: 'Work' } as L },
+		{ href: '#gallery', label: { id: 'Galeri', en: 'Gallery' } as L },
 		{ href: '#contact', label: { id: 'Kontak', en: 'Contact' } as L },
 	],
 
@@ -76,30 +77,6 @@ export const site = {
 		},
 		items: [
 			{
-				type: 'work',
-				period: 'Juli 2026 — Sekarang',
-				title: { id: 'Magang DevOps', en: 'DevOps Intern' } as L,
-				org: 'PT. Universal Big Data',
-				logo: '/logos/ubig-icon.png',
-				desc: {
-					id: 'Membantu pipeline CI/CD, container, server, dan monitoring. Fokus pada rilis yang aman dan bisa diulang.',
-					en: 'Helping with CI/CD pipelines, containers, servers, and monitoring. Focused on safe, repeatable releases.',
-				} as L,
-				tags: ['Docker', 'Kubernetes', 'GitHub Actions', 'Nginx'],
-			},
-			{
-				type: 'work',
-				period: 'November 2026',
-				title: { id: 'Mentor Bootcamp LKS IT NSA', en: 'LKS IT NSA Bootcamp Mentor' } as L,
-				org: 'PT. Universal Big Data',
-				logo: '/logos/ubig-icon.png',
-				desc: {
-					id: 'Membimbing peserta bootcamp LKS bidang IT Network System Administration: jaringan, Linux, dan troubleshooting.',
-					en: 'Mentored LKS bootcamp participants in IT Network System Administration: networking, Linux, and troubleshooting.',
-				} as L,
-				tags: ['Linux', 'Networking', 'Teaching'],
-			},
-			{
 				type: 'study',
 				period: '2024 — 2027',
 				title: { id: 'Rekayasa Perangkat Lunak', en: 'Software Engineering' } as L,
@@ -116,12 +93,36 @@ export const site = {
 				period: '2024 — 2026',
 				title: { id: 'Anggota OSIS', en: 'Student Council Member' } as L,
 				org: 'SMKN 1 Boyolangu',
-				logo: '/logos/osis.jpg',
+				logo: '/logos/osis.png',
 				desc: {
 					id: 'Anggota OSIS SMKN 1 Boyolangu. Terlibat dalam kegiatan sekolah, koordinasi acara, dan kerja tim.',
 					en: 'Student council member at SMKN 1 Boyolangu. Involved in school events, coordination, and teamwork.',
 				} as L,
 				tags: ['Leadership', 'Teamwork', 'Events'],
+			},
+			{
+				type: 'work',
+				period: 'November 2026',
+				title: { id: 'Mentor Bootcamp LKS IT NSA', en: 'LKS IT NSA Bootcamp Mentor' } as L,
+				org: 'PT. Universal Big Data',
+				logo: '/logos/ubig-icon.png',
+				desc: {
+					id: 'Membimbing peserta bootcamp LKS bidang IT Network System Administration: jaringan, Linux, dan troubleshooting.',
+					en: 'Mentored LKS bootcamp participants in IT Network System Administration: networking, Linux, and troubleshooting.',
+				} as L,
+				tags: ['Linux', 'Networking', 'Teaching'],
+			},
+			{
+				type: 'work',
+				period: 'Juli 2026 — Sekarang',
+				title: { id: 'Magang DevOps', en: 'DevOps Intern' } as L,
+				org: 'PT. Universal Big Data',
+				logo: '/logos/ubig-icon.png',
+				desc: {
+					id: 'Membantu pipeline CI/CD, container, server, dan monitoring. Fokus pada rilis yang aman dan bisa diulang.',
+					en: 'Helping with CI/CD pipelines, containers, servers, and monitoring. Focused on safe, repeatable releases.',
+				} as L,
+				tags: ['Docker', 'Kubernetes', 'GitHub Actions', 'Nginx'],
 			},
 		],
 	},
@@ -387,6 +388,83 @@ export const site = {
 				],
 				c1: '#8BD3DD',
 				c2: '#98E8C1',
+			},
+		],
+	},
+
+	gallery: {
+		eyebrow: { id: 'Galeri', en: 'Gallery' } as L,
+		title: { id: 'Potongan cerita.', en: 'Story bits.' } as L,
+		desc: {
+			id: 'Perjalanan dari sekolah, organisasi, kerja, sampai sekarang. Geser untuk membaca.',
+			en: 'The path from school, organizations, work, to now. Scroll to read.',
+		} as L,
+		items: [
+			{
+				image: '/logos/smk-1-boyolangu.png',
+				fit: 'contain',
+				year: '2024',
+				tag: { id: 'Pendidikan', en: 'Education' } as L,
+				title: { id: 'Masuk RPL', en: 'Starting RPL' } as L,
+				story: {
+					id: 'Mulai belajar Rekayasa Perangkat Lunak di SMKN 1 Boyolangu. Dari sini saya kenal web, mobile, dan logika sistem.',
+					en: 'Started Software Engineering at SMKN 1 Boyolangu. This is where I met web, mobile, and system logic.',
+				} as L,
+			},
+			{
+				image: '/logos/osis.png',
+				fit: 'contain',
+				year: '2024 — 2026',
+				tag: { id: 'Organisasi', en: 'Organization' } as L,
+				title: { id: 'OSIS', en: 'Student Council' } as L,
+				story: {
+					id: 'Belajar memimpin, mengatur acara, dan bekerja dalam tim di OSIS SMKN 1 Boyolangu.',
+					en: 'Learned to lead, run events, and work in a team at the SMKN 1 Boyolangu student council.',
+				} as L,
+			},
+			{
+				image: '/logos/ubig-icon.png',
+				fit: 'contain',
+				year: 'Juli 2026',
+				tag: { id: 'Karier', en: 'Career' } as L,
+				title: { id: 'Magang DevOps', en: 'DevOps Internship' } as L,
+				story: {
+					id: 'Mulai magang di PT. Universal Big Data. Bekerja dengan CI/CD, container, server, dan monitoring.',
+					en: 'Started interning at PT. Universal Big Data. Working with CI/CD, containers, servers, and monitoring.',
+				} as L,
+			},
+			{
+				image: '/logos/ubig-icon.png',
+				fit: 'contain',
+				year: 'November 2026',
+				tag: { id: 'Mentoring', en: 'Mentoring' } as L,
+				title: { id: 'Mentor LKS IT NSA', en: 'LKS IT NSA Mentor' } as L,
+				story: {
+					id: 'Membimbing peserta bootcamp LKS bidang IT Network System Administration.',
+					en: 'Mentored LKS bootcamp participants in IT Network System Administration.',
+				} as L,
+			},
+			{
+				image: '/Fariskha-1.jpg',
+				fit: 'cover',
+				year: 'Sekarang',
+				tag: { id: 'Sekarang', en: 'Now' } as L,
+				title: { id: 'Web & Mobile Developer', en: 'Web & Mobile Developer' } as L,
+				story: {
+					id: 'Membangun antarmuka web dan aplikasi mobile, sambil merawat deployment dengan DevOps.',
+					en: 'Building web interfaces and mobile apps, while caring for deployment with DevOps.',
+				} as L,
+			},
+			{
+				image: '/Fariskha-2.jpg',
+				fit: 'cover',
+				year: 'Luar layar',
+				tag: { id: 'Personal', en: 'Personal' } as L,
+				title: { id: 'Di luar kode', en: 'Off screen' } as L,
+				story: {
+					id: 'Tulungagung, Jawa Timur. Suka detail kecil dan desain yang berkarakter.',
+					en: 'Tulungagung, East Java. Fond of small details and design with character.',
+				} as L,
 			},
 		],
 	},
