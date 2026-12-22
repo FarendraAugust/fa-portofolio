@@ -23,7 +23,7 @@ export const labels = {
 export const site = {
 	name: 'Fariskha Agustino Farendra',
 	initials: 'FAF',
-	email: 'hello@fariskha.dev',
+	email: 'fariskhaagustinofarendra@gmail.com',
 	location: { id: 'Tulungagung, Jawa Timur', en: 'Tulungagung, East Java' } as L,
 	role: { id: 'Web & Mobile Developer · DevOps', en: 'Web & Mobile Developer · DevOps' } as L,
 
@@ -587,9 +587,9 @@ export const site = {
 	},
 
 	socials: [
-		{ label: 'GitHub', href: 'https://github.com/' },
-		{ label: 'LinkedIn', href: 'https://linkedin.com/' },
-		{ label: 'Instagram', href: 'https://instagram.com/' },
+		{ label: 'GitHub', href: 'https://github.com/FarendraAugust' },
+		{ label: 'LinkedIn', href: 'https://linkedin.com/in/fariskhaagustinofarendra' },
+		{ label: 'Instagram', href: 'https://instagram.com/fariskhafarendra' },
 	],
 
 	footer: {
