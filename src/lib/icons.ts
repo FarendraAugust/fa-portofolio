@@ -13,6 +13,7 @@ import {
 	siInstagram,
 	siJavascript,
 	siKubernetes,
+	siLinux,
 	siNginx,
 	siNodedotjs,
 	siPostgresql,
@@ -71,6 +72,7 @@ const icons: Record<string, IconData> = {
 	Cloudflare: siCloudflare,
 	Expo: siExpo,
 	Flutter: siFlutter,
+	Linux: siLinux,
 };
 
 export function getIcon(name: string): IconData | null {
