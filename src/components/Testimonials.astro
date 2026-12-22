@@ -1,6 +1,11 @@
 ---
-import { site, i18n } from '../data/site';
+import { site, t, type Lang } from '../data/site';
 
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
 const backgrounds = ['bg-pink', 'bg-purple', 'bg-green'];
 ---
 
@@ -9,12 +14,11 @@ const backgrounds = ['bg-pink', 'bg-purple', 'bg-green'];
 		<div data-reveal>
 			<span
 				class="inline-flex items-center rounded-full border-2 border-ink bg-saw-yellow px-3 py-[5px] font-mono text-[11.5px] font-semibold uppercase tracking-[0.08em] text-ink-soft shadow-[2px_2px_0_var(--ink-soft)]"
-				{...i18n(site.testimonials.eyebrow)}>{site.testimonials.eyebrow.id}</span
+				>{t(site.testimonials.eyebrow, lang)}</span
 			>
 			<h2
 				class="mt-5 max-w-[16ch] font-display text-[clamp(36px,6vw,68px)] font-bold leading-[1.08] tracking-tight [text-wrap:balance]"
-				{...i18n(site.testimonials.title)}
-				data-notation="testimonials">{site.testimonials.title.id}</h2
+				data-notation="testimonials">{t(site.testimonials.title, lang)}</h2
 			>
 		</div>
 
@@ -30,9 +34,8 @@ const backgrounds = ['bg-pink', 'bg-purple', 'bg-green'];
 					>
 						<blockquote
 							class="relative pt-[38px] text-[15.5px] leading-[1.7] before:absolute before:left-0 before:-top-1.5 before:text-[38px] before:leading-none before:text-ink-soft before:transition-transform before:content-['“'] group-hover:before:-rotate-6 group-hover:before:scale-110"
-							{...i18n(item.quote)}
 						>
-							{item.quote.id}
+							{t(item.quote, lang)}
 						</blockquote>
 						<figcaption class="mt-auto flex items-center gap-3 border-t border-ink-soft/20 pt-4">
 							<span
@@ -43,7 +46,7 @@ const backgrounds = ['bg-pink', 'bg-purple', 'bg-green'];
 							</span>
 							<span class="flex flex-col leading-[1.4]">
 								<span class="text-[15px] font-semibold">{item.name}</span>
-								<span class="mt-0.5 text-[13px] text-ink-soft" {...i18n(item.role)}>{item.role.id}</span>
+								<span class="mt-0.5 text-[13px] text-ink-soft">{t(item.role, lang)}</span>
 							</span>
 						</figcaption>
 					</figure>

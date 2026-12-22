@@ -15,9 +15,13 @@ In this workspace use the background dev server: `astro dev --background` (manag
 
 ## Edit content
 
-All text, links, projects, journey entries, services, testimonials and stats live in `src/data/site.ts`. Every string is `{ id, en }`; the ID/EN toggle in the nav swaps them and remembers the choice in `localStorage`.
+All text, links, projects, journey entries, services, testimonials and stats live in `src/data/site.ts`. Every string is `{ id, en }` and is rendered server-side for the current locale.
 
-Theme is light by default. The nav toggle switches to dark and saves the choice. Language is English by default; the ID/EN toggle switches to Indonesian and saves the choice.
+Language lives in the URL: `/en/` and `/id/`. The nav toggle links to the same page in the other locale. `/` redirects to `/en/`.
+
+Theme is light by default. The nav toggle switches to dark and saves the choice.
+
+The nav CV button downloads `public/cv.pdf`. Replace that file with the real CV.
 
 ## Structure
 
@@ -41,10 +45,12 @@ src/
 │   ├── CursorGlow.astro  TechIcon.astro  Avatar.astro  Mock.astro
 │   └── ProjectCard.astro
 └── pages/
-    ├── index.astro
-    └── work/
-        ├── index.astro      # all projects
-        └── [slug].astro     # static project case studies
+    ├── index.astro          # redirects to /en/
+    └── [lang]/
+        ├── index.astro
+        └── work/
+            ├── index.astro      # all projects
+            └── [slug].astro     # static project case studies
 ```
 
 Animations respect `prefers-reduced-motion`.

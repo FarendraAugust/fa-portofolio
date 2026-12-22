@@ -1,12 +1,15 @@
 ---
-import { site, i18n } from '../data/site';
+import { site, t, type Lang } from '../data/site';
 
 interface Props {
+	lang: Lang;
 	home?: boolean;
 }
 
-const { home = true } = Astro.props;
-const href = (target: string) => (home ? target : `/${target}`);
+const { lang, home = true } = Astro.props;
+const path = Astro.url.pathname;
+const swap = (to: Lang) => (path.startsWith(`/${lang}`) ? `/${to}${path.slice(lang.length + 1)}` : `/${to}/`);
+const href = (target: string) => (home ? target : `/${lang}/${target}`);
 ---
 
 <header
@@ -16,7 +19,7 @@ const href = (target: string) => (home ? target : `/${target}`);
 		class="nav group mx-auto flex w-[calc(100%-2rem)] max-w-[1120px] min-w-0 items-center justify-between gap-2 rounded-full border-2 border-ink bg-surface py-2 pl-4 pr-2 shadow-hard-sm sm:gap-4 sm:pl-[18px] sm:pr-2.5"
 		data-nav
 	>
-		<a class="nav__logo group/logo font-display text-[21px] font-bold tracking-tight no-underline" href={home ? '#top' : '/'} aria-label={site.name}>
+		<a class="nav__logo group/logo font-display text-[21px] font-bold tracking-tight no-underline" href={home ? '#top' : `/${lang}/`} aria-label={site.name}>
 			{site.initials}<span
 				class="inline-block text-pink transition-transform duration-300 group-hover/logo:rotate-[18deg] group-hover/logo:scale-110"
 				>.</span
@@ -33,29 +36,64 @@ const href = (target: string) => (home ? target : `/${target}`);
 					<a
 						class="rounded-full px-3.5 py-2 font-mono text-[12.5px] font-medium no-underline transition-colors hover:bg-peach hover:text-ink-soft max-lg:rounded-xl max-lg:px-3.5 max-lg:py-3 max-lg:text-base"
 						href={href(item.href)}
-						{...i18n(item.label)}
 					>
-						{item.label.id}
+						{t(item.label, lang)}
 					</a>
 				))
 			}
+			<a
+				class="flex items-center gap-2 rounded-xl px-3.5 py-3 font-mono text-base font-medium no-underline transition-colors hover:bg-peach hover:text-ink-soft lg:hidden"
+				href={site.cv.href}
+				download
+			>
+				{t(site.cv.label, lang)}
+				<span aria-hidden="true">↓</span>
+			</a>
 		</nav>
 
 		<div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
 			<div class="inline-flex rounded-full border-2 border-ink bg-surface p-[3px] shadow-hard-sm" role="group" aria-label="Language">
-				<button
-					type="button"
-					class="rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold text-muted transition-colors aria-pressed:bg-ink aria-pressed:text-paper sm:px-2.5"
-					data-lang-btn="id"
-					aria-pressed="false">ID</button
+				<a
+					class:list={[
+						'rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors',
+						lang === 'id' ? 'bg-ink text-paper' : 'text-muted hover:text-ink',
+					]}
+					href={swap('id')}
+					aria-current={lang === 'id' ? 'true' : undefined}
+					hreflang="id">ID</a
 				>
-				<button
-					type="button"
-					class="rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold text-muted transition-colors aria-pressed:bg-ink aria-pressed:text-paper"
-					data-lang-btn="en"
-					aria-pressed="true">EN</button
+				<a
+					class:list={[
+						'rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors',
+						lang === 'en' ? 'bg-ink text-paper' : 'text-muted hover:text-ink',
+					]}
+					href={swap('en')}
+					aria-current={lang === 'en' ? 'true' : undefined}
+					hreflang="en">EN</a
 				>
 			</div>
+
+			<a
+				class="inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-saw-yellow px-2.5 py-1.5 font-mono text-[11px] font-semibold text-ink-soft shadow-hard-sm transition-all hover:-translate-y-px hover:bg-mint active:translate-y-px active:shadow-none max-lg:hidden"
+				href={site.cv.href}
+				download
+			>
+				<svg
+					class="size-3.5"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="M12 3v12"></path>
+					<path d="m7 10 5 5 5-5"></path>
+					<path d="M5 21h14"></path>
+				</svg>
+				{site.cv.short}
+			</a>
 
 			<button
 				type="button"

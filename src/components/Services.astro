@@ -1,6 +1,11 @@
 ---
-import { site, i18n } from '../data/site';
+import { site, t, type Lang } from '../data/site';
 
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
 const backgrounds = ['bg-saw-yellow', 'bg-peach', 'bg-mint'];
 ---
 
@@ -9,11 +14,11 @@ const backgrounds = ['bg-saw-yellow', 'bg-peach', 'bg-mint'];
 		<div data-reveal>
 			<span
 				class="inline-flex items-center rounded-full border-2 border-ink bg-saw-yellow px-3 py-[5px] font-mono text-[11.5px] font-semibold uppercase tracking-[0.08em] text-ink-soft shadow-[2px_2px_0_var(--ink-soft)]"
-				{...i18n(site.services.eyebrow)}>{site.services.eyebrow.id}</span
+				>{t(site.services.eyebrow, lang)}</span
 			>
 			<h2
 				class="mt-5 max-w-[16ch] font-display text-[clamp(36px,6vw,68px)] font-bold leading-[1.08] tracking-tight [text-wrap:balance]"
-				{...i18n(site.services.title)} data-notation="services">{site.services.title.id}</h2
+				data-notation="services">{t(site.services.title, lang)}</h2
 			>
 		</div>
 
@@ -22,12 +27,12 @@ const backgrounds = ['bg-saw-yellow', 'bg-peach', 'bg-mint'];
 				site.services.items.map((service, index) => (
 					<article
 						class:list={[
-							'group relative overflow-hidden rounded-3xl border-2 border-ink p-[clamp(22px,3vw,30px)] text-ink-soft shadow-hard-sm transition-transform before:pointer-events-none before:absolute before:inset-0 before:-translate-x-full before:bg-[linear-gradient(110deg,transparent,rgb(255_255_255/0.45),transparent)] before:transition-transform before:duration-700 before:content-[\'\'] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:rotate-[-0.5deg] hover:shadow-hard hover:before:translate-x-full',
+							"group relative overflow-hidden rounded-3xl border-2 border-ink p-[clamp(22px,3vw,30px)] text-ink-soft shadow-hard-sm transition-transform before:pointer-events-none before:absolute before:inset-0 before:-translate-x-full before:bg-[linear-gradient(110deg,transparent,rgb(255_255_255/0.45),transparent)] before:transition-transform before:duration-700 before:content-[''] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:rotate-[-0.5deg] hover:shadow-hard hover:before:translate-x-full",
 							backgrounds[index % backgrounds.length],
 						]}
 						data-tilt="soft"
 					>
-						<div class="mb-5 grid size-11 place-items-center rounded-xl border-2 border-ink bg-[#fffdf7] text-ink-soft shadow-[2px_2px_0_var(--ink-soft)] transition-transform group-hover:rotate-[-8deg] group-hover:scale-105">
+						<div class="mb-5 grid size-11 place-items-center rounded-xl border-2 border-ink bg-[#fffdf7] text-ink-soft shadow-[2px_2px_0_var(--ink-soft)] transition-transform group-hover:-rotate-[8deg] group-hover:scale-105">
 							{service.icon === 'design' && (
 								<svg class="size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
 									<path d="M12 2 2 7l10 5 10-5-10-5Z" />
@@ -42,13 +47,6 @@ const backgrounds = ['bg-saw-yellow', 'bg-peach', 'bg-mint'];
 									<path d="m14 4-4 16" />
 								</svg>
 							)}
-							{service.icon === 'gauge' && (
-								<svg class="size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-									<path d="M3.5 18a9 9 0 1 1 17 0" />
-									<path d="m12 14 8-8" />
-									<circle cx="12" cy="14" r="1.2" />
-								</svg>
-							)}
 							{service.icon === 'deploy' && (
 								<svg class="size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
 									<path d="M12 16V4" />
@@ -57,8 +55,8 @@ const backgrounds = ['bg-saw-yellow', 'bg-peach', 'bg-mint'];
 								</svg>
 							)}
 						</div>
-						<h3 class="mb-2 font-display text-[22px]" {...i18n(service.title)}>{service.title.id}</h3>
-						<p class="text-[15px] text-ink-soft/85" {...i18n(service.desc)}>{service.desc.id}</p>
+						<h3 class="mb-2 font-display text-[22px]">{t(service.title, lang)}</h3>
+						<p class="text-[15px] text-ink-soft/85">{t(service.desc, lang)}</p>
 						<span
 							class="pointer-events-none absolute -bottom-7 -right-1 font-display text-8xl leading-none text-ink-soft opacity-0 transition-all duration-300 group-hover:-rotate-12 group-hover:opacity-15"
 							aria-hidden="true">↗</span

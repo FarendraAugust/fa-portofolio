@@ -1,18 +1,18 @@
 ---
-import { i18n, labels } from '../data/site';
-import type { Project } from '../data/site';
+import { t, labels, type Lang, type Project } from '../data/site';
 import Mock from './Mock.astro';
 import TechIcon from './TechIcon.astro';
 
 interface Props {
 	project: Project;
+	lang: Lang;
 	index?: number;
 	stacked?: boolean;
 	compact?: boolean;
 	class?: string;
 }
 
-const { project, index = 0, stacked = false, compact = false, class: className } = Astro.props;
+const { project, lang, index = 0, stacked = false, compact = false, class: className } = Astro.props;
 ---
 
 <article
@@ -42,12 +42,10 @@ const { project, index = 0, stacked = false, compact = false, class: className }
 			<span>{project.year}</span>
 		</div>
 
-		<h3 class:list={['font-display leading-[1.15]', compact ? 'text-[clamp(22px,3vw,34px)]' : 'text-[clamp(28px,4vw,46px)]']} {...i18n(project.title)}>
-			{project.title.id}
+		<h3 class:list={['font-display leading-[1.15]', compact ? 'text-[clamp(22px,3vw,34px)]' : 'text-[clamp(28px,4vw,46px)]']}>
+			{t(project.title, lang)}
 		</h3>
-		<p class="max-w-[38ch] text-ink-soft/85" {...i18n(project.desc)}>
-			{project.desc.id}
-		</p>
+		<p class="max-w-[38ch] text-ink-soft/85">{t(project.desc, lang)}</p>
 
 		<ul class="flex flex-wrap gap-2">
 			{
@@ -66,10 +64,10 @@ const { project, index = 0, stacked = false, compact = false, class: className }
 
 		<a
 			class="mt-1 flex items-center justify-between gap-3 border-t-2 border-ink-soft/20 pt-4 font-display text-sm font-semibold text-ink-soft no-underline"
-			href={`/work/${project.slug}/`}
+			href={`/${lang}/work/${project.slug}/`}
 			data-magnetic
 		>
-			<span {...i18n(labels.view)}>{labels.view.id}</span>
+			<span>{t(labels.view, lang)}</span>
 			<span
 				class="inline-flex size-10 items-center justify-center rounded-full bg-ink-soft text-lg text-[#fffdf7] transition-transform group-hover:-rotate-45"
 				aria-hidden="true">→</span

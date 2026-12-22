@@ -1,5 +1,11 @@
 ---
-import { site, i18n } from '../data/site';
+import { site, t, type Lang } from '../data/site';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
 ---
 
 <section class="border-y-2 border-ink bg-mint py-[clamp(72px,11vw,140px)] text-ink-soft" aria-label="Stats">
@@ -7,13 +13,14 @@ import { site, i18n } from '../data/site';
 		{
 			site.stats.map((stat, index) => (
 				<div class="group" data-reveal="zoom">
-					<div class="font-display text-[clamp(48px,8vw,92px)] font-bold leading-none tracking-[-0.04em] transition-transform duration-300 group-hover:-translate-y-1 group-hover:-rotate-1" data-notation={index === 0 ? 'stats' : undefined}>
+					<div
+						class="font-display text-[clamp(48px,8vw,92px)] font-bold leading-none tracking-[-0.04em] transition-transform duration-300 group-hover:-translate-y-1 group-hover:-rotate-1"
+						data-notation={index === 0 ? 'stats' : undefined}
+					>
 						<span data-count={stat.value}>{stat.value}</span>
 						<em class="not-italic">{stat.suffix}</em>
 					</div>
-					<div class="mt-4 text-[15px] text-ink-soft/70" {...i18n(stat.label)}>
-						{stat.label.id}
-					</div>
+					<div class="mt-4 text-[15px] text-ink-soft/70">{t(stat.label, lang)}</div>
 				</div>
 			))
 		}

@@ -1,5 +1,11 @@
 ---
-import { site, i18n } from '../data/site';
+import { site, t, type Lang } from '../data/site';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
 
 const btn =
 	'inline-flex items-center justify-center gap-2.5 rounded-full border-2 border-ink bg-saw-yellow px-[26px] py-[15px] font-display text-[15px] font-semibold text-ink-soft shadow-hard-sm transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-pink hover:shadow-hard active:translate-x-0.5 active:translate-y-0.5 active:shadow-none';
@@ -28,7 +34,7 @@ const btnGhost =
 				<div class="mb-6 flex items-center gap-3.5">
 					<span
 						class="hero__eyebrow inline-flex items-center gap-2 rounded-full border-2 border-ink bg-mint px-3.5 py-[7px] font-mono text-xs font-medium text-ink-soft shadow-[2px_2px_0_var(--ink-soft)] before:size-2 before:rounded-full before:bg-ink-soft before:content-['']"
-						{...i18n(site.hero.eyebrow)}>{site.hero.eyebrow.id}</span
+						>{t(site.hero.eyebrow, lang)}</span
 					>
 				</div>
 
@@ -36,36 +42,32 @@ const btnGhost =
 					class="font-display text-[clamp(40px,7.4vw,96px)] font-bold leading-[1.02] tracking-[-0.035em] [text-wrap:balance]"
 				>
 					<span class="hero__line block overflow-hidden motion-reduce:overflow-visible">
-						<span class="block" {...i18n(site.hero.line1)}>{site.hero.line1.id}</span>
+						<span class="block">{t(site.hero.line1, lang)}</span>
 					</span>
 					<span class="hero__line hero__line--accent block overflow-hidden motion-reduce:overflow-visible">
-						<span
-							class="inline-block bg-saw-yellow px-[0.1em] text-ink-soft"
-							{...i18n(site.hero.line2)}
-							data-notation="hero">{site.hero.line2.id}</span
+						<span class="inline-block bg-saw-yellow px-[0.1em] text-ink-soft" data-notation="hero"
+							>{t(site.hero.line2, lang)}</span
 						>
 					</span>
 				</h1>
 
 				<div class="hero__bottom mt-[clamp(24px,4vw,36px)] flex flex-col items-start gap-6">
 					<div data-hero-item>
-						<p class="max-w-[48ch] text-sm leading-[1.7] text-muted" {...i18n(site.hero.desc)}>
-							{site.hero.desc.id}
-						</p>
+						<p class="max-w-[48ch] text-sm leading-[1.7] text-muted">{t(site.hero.desc, lang)}</p>
 						<div class="mt-6 flex flex-wrap gap-3">
 							<a class={btn} href="#work" data-magnetic>
-								<span {...i18n(site.hero.cta)}>{site.hero.cta.id}</span>
+								<span>{t(site.hero.cta, lang)}</span>
 							</a>
 							<a class={btnGhost} href="#contact" data-magnetic>
-								<span {...i18n(site.hero.cta2)}>{site.hero.cta2.id}</span>
+								<span>{t(site.hero.cta2, lang)}</span>
 							</a>
 						</div>
 					</div>
 
 					<div class="hero__meta flex flex-col items-start gap-1 text-left text-sm text-muted" data-hero-item>
 						<strong class="font-display text-base text-ink">{site.name}</strong>
-						<span {...i18n(site.role)}>{site.role.id}</span>
-						<span {...i18n(site.location)}>{site.location.id}</span>
+						<span>{t(site.role, lang)}</span>
+						<span>{t(site.location, lang)}</span>
 					</div>
 				</div>
 			</div>
@@ -101,13 +103,13 @@ const btnGhost =
 					</div>
 					<figcaption class="flex items-baseline justify-between gap-2 px-1 pt-3 text-xs">
 						<strong class="font-display text-[15px]">{site.name}</strong>
-						<span class="text-right text-muted" {...i18n(site.role)}>{site.role.id}</span>
+						<span class="text-right text-muted">{t(site.role, lang)}</span>
 					</figcaption>
 				</div>
 
 				<span
 					class="portrait__sticker absolute left-0 top-[58%] z-[2] whitespace-nowrap rounded-full border-2 border-ink-soft bg-mint px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.04em] text-ink-soft shadow-[3px_3px_0_var(--ink-soft)] min-[481px]:left-[-22px]"
-					{...i18n(site.hero.eyebrow)}>{site.hero.eyebrow.id}</span
+					>{t(site.hero.eyebrow, lang)}</span
 				>
 				<span
 					class="portrait__star absolute -right-4 -top-6 z-[2] grid size-11 place-items-center rounded-full border-2 border-ink-soft bg-pink text-xl text-ink-soft shadow-[3px_3px_0_var(--ink-soft)]"

@@ -1,32 +1,34 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import Nav from '../../components/Nav.astro';
-import Footer from '../../components/Footer.astro';
-import CursorGlow from '../../components/CursorGlow.astro';
-import Mock from '../../components/Mock.astro';
-import TechIcon from '../../components/TechIcon.astro';
-import { site, i18n, labels } from '../../data/site';
+import Layout from '../../../layouts/Layout.astro';
+import Nav from '../../../components/Nav.astro';
+import Footer from '../../../components/Footer.astro';
+import CursorGlow from '../../../components/CursorGlow.astro';
+import Mock from '../../../components/Mock.astro';
+import TechIcon from '../../../components/TechIcon.astro';
+import { langs, site, t, labels, type Lang, type Project } from '../../../data/site';
 
 export function getStaticPaths() {
-	return site.work.projects.map((project) => ({
-		params: { slug: project.slug },
-		props: { project },
-	}));
+	return langs.flatMap((lang) =>
+		site.work.projects.map((project) => ({
+			params: { lang, slug: project.slug },
+			props: { lang, project },
+		}))
+	);
 }
 
-const { project } = Astro.props;
+const { lang, project } = Astro.props as { lang: Lang; project: Project };
 const index = site.work.projects.indexOf(project);
 const next = site.work.projects[(index + 1) % site.work.projects.length];
 ---
 
-<Layout title={`${project.title.id} — ${site.name}`} description={project.desc.id}>
-	<Nav home={false} />
+<Layout lang={lang} title={`${t(project.title, lang)} — ${site.name}`} description={t(project.desc, lang)}>
+	<Nav lang={lang} home={false} />
 
 	<main class="relative z-[1] pt-[132px]" id="top">
 		<div class="mx-auto w-full max-w-[1120px] px-5 sm:px-6 lg:px-10">
-			<a class="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-saw-yellow" href="/#work">
+			<a class="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-saw-yellow" href={`/${lang}/#work`}>
 				<span aria-hidden="true">←</span>
-				<span {...i18n(labels.back)}>{labels.back.id}</span>
+				<span>{t(labels.back, lang)}</span>
 			</a>
 
 			<header class="my-8 max-w-[820px]">
@@ -37,11 +39,9 @@ const next = site.work.projects[(index + 1) % site.work.projects.length];
 				</span>
 				<h1
 					class="mt-4 font-display text-[clamp(44px,8vw,96px)] font-bold leading-[1.02] tracking-[-0.04em] [text-wrap:balance]"
-					{...i18n(project.title)}>{project.title.id}</h1
+					>{t(project.title, lang)}</h1
 				>
-				<p class="mt-4 max-w-[52ch] text-[clamp(17px,2vw,20px)] leading-[1.7] text-muted" {...i18n(project.desc)}>
-					{project.desc.id}
-				</p>
+				<p class="mt-4 max-w-[52ch] text-[clamp(17px,2vw,20px)] leading-[1.7] text-muted">{t(project.desc, lang)}</p>
 			</header>
 
 			<div
@@ -63,23 +63,23 @@ const next = site.work.projects[(index + 1) % site.work.projects.length];
 
 			<dl class="mt-10 grid grid-cols-1 gap-6 border-y-2 border-ink py-8 min-[480px]:grid-cols-2 min-[901px]:grid-cols-4">
 				<div>
-					<dt class="mb-1.5 text-xs uppercase tracking-[0.12em] text-muted" {...i18n(labels.role)}>{labels.role.id}</dt>
-					<dd class="font-display font-semibold" {...i18n(project.role)}>{project.role.id}</dd>
+					<dt class="mb-1.5 text-xs uppercase tracking-[0.12em] text-muted">{t(labels.role, lang)}</dt>
+					<dd class="font-display font-semibold">{t(project.role, lang)}</dd>
 				</div>
 				<div>
-					<dt class="mb-1.5 text-xs uppercase tracking-[0.12em] text-muted" {...i18n(labels.client)}>{labels.client.id}</dt>
+					<dt class="mb-1.5 text-xs uppercase tracking-[0.12em] text-muted">{t(labels.client, lang)}</dt>
 					<dd class="font-display font-semibold">{project.client}</dd>
 				</div>
 				<div>
-					<dt class="mb-1.5 text-xs uppercase tracking-[0.12em] text-muted" {...i18n(labels.year)}>{labels.year.id}</dt>
+					<dt class="mb-1.5 text-xs uppercase tracking-[0.12em] text-muted">{t(labels.year, lang)}</dt>
 					<dd class="font-display font-semibold">{project.year}</dd>
 				</div>
 				<div>
-					<dt class="mb-1.5 text-xs uppercase tracking-[0.12em] text-muted" {...i18n(labels.stack)}>{labels.stack.id}</dt>
+					<dt class="mb-1.5 text-xs uppercase tracking-[0.12em] text-muted">{t(labels.stack, lang)}</dt>
 					<dd class="flex flex-wrap gap-2 font-display font-semibold">
 						{
 							project.stack.map((tech) => (
-								<span class="group inline-flex select-none touch-manipulation items-center gap-1.5 transition-transform hover:-translate-y-px">
+								<span class="group inline-flex touch-manipulation select-none items-center gap-1.5 transition-transform hover:-translate-y-px">
 									<TechIcon
 										name={tech}
 										size={15}
@@ -95,18 +95,18 @@ const next = site.work.projects[(index + 1) % site.work.projects.length];
 
 			<div class="mx-auto flex max-w-[820px] flex-col gap-14 py-[clamp(56px,9vw,96px)]">
 				<section data-reveal>
-					<h2 class="mb-3 font-display text-[clamp(26px,4vw,40px)]" {...i18n(labels.problem)}>{labels.problem.id}</h2>
-					<p class="text-lg text-muted" {...i18n(project.problem)}>{project.problem.id}</p>
+					<h2 class="mb-3 font-display text-[clamp(26px,4vw,40px)]">{t(labels.problem, lang)}</h2>
+					<p class="text-lg text-muted">{t(project.problem, lang)}</p>
 				</section>
 
 				<section data-reveal>
-					<h2 class="mb-3 font-display text-[clamp(26px,4vw,40px)]" {...i18n(labels.solution)}>{labels.solution.id}</h2>
-					<p class="text-lg text-muted" {...i18n(project.solution)}>{project.solution.id}</p>
+					<h2 class="mb-3 font-display text-[clamp(26px,4vw,40px)]">{t(labels.solution, lang)}</h2>
+					<p class="text-lg text-muted">{t(project.solution, lang)}</p>
 				</section>
 
 				<section data-reveal>
-					<h2 class="mb-3 font-display text-[clamp(26px,4vw,40px)]" {...i18n(labels.result)}>{labels.result.id}</h2>
-					<p class="text-lg text-muted" {...i18n(project.result)}>{project.result.id}</p>
+					<h2 class="mb-3 font-display text-[clamp(26px,4vw,40px)]">{t(labels.result, lang)}</h2>
+					<p class="text-lg text-muted">{t(project.result, lang)}</p>
 				</section>
 
 				<div class="grid grid-cols-1 gap-4 min-[561px]:grid-cols-2" data-reveal-group>
@@ -114,9 +114,7 @@ const next = site.work.projects[(index + 1) % site.work.projects.length];
 						project.metrics.map((metric, i) => (
 							<div class:list={['rounded-[20px] border-2 border-ink p-6 text-ink-soft shadow-hard-sm', i % 2 === 0 ? 'bg-saw-yellow' : 'bg-pink']}>
 								<strong class="block font-display text-[clamp(32px,5vw,48px)] leading-none">{metric.value}</strong>
-								<span class="mt-2 block text-sm text-ink-soft/70" {...i18n(metric.label)}>
-									{metric.label.id}
-								</span>
+								<span class="mt-2 block text-sm text-ink-soft/70">{t(metric.label, lang)}</span>
 							</div>
 						))
 					}
@@ -130,7 +128,7 @@ const next = site.work.projects[(index + 1) % site.work.projects.length];
 						class="flex items-end rounded-[20px] border-2 border-ink-soft bg-[linear-gradient(135deg,var(--c1),var(--c2))] p-6 text-ink-soft shadow-hard-sm"
 						style={`--c1:${project.c1}; --c2:${project.c2};`}
 					>
-						<p class="max-w-[24ch] font-display text-[clamp(20px,3vw,30px)] font-bold leading-[1.1]">{project.title.id}</p>
+						<p class="max-w-[24ch] font-display text-[clamp(20px,3vw,30px)] font-bold leading-[1.1]">{t(project.title, lang)}</p>
 					</div>
 				</div>
 			</div>
@@ -138,9 +136,9 @@ const next = site.work.projects[(index + 1) % site.work.projects.length];
 			<section class="border-t-2 border-ink py-10 pb-24">
 				<span
 					class="inline-flex items-center rounded-full border-2 border-ink bg-saw-yellow px-3 py-[5px] font-mono text-[11.5px] font-semibold uppercase tracking-[0.08em] text-ink-soft shadow-[2px_2px_0_var(--ink-soft)]"
-					{...i18n(labels.next)}>{labels.next.id}</span
+					>{t(labels.next, lang)}</span
 				>
-				<a class="group flex items-center justify-between gap-4 pt-6 no-underline" href={`/work/${next.slug}/`}>
+				<a class="group flex items-center justify-between gap-4 pt-6 no-underline" href={`/${lang}/work/${next.slug}/`}>
 					<span class="flex min-w-0 items-center gap-3.5">
 						<span
 							class="lottie group relative grid size-14 shrink-0 place-items-center"
@@ -153,11 +151,8 @@ const next = site.work.projects[(index + 1) % site.work.projects.length];
 								>✦</span
 							>
 						</span>
-						<strong
-							class="break-words font-display text-[clamp(28px,5vw,48px)] tracking-tight transition-colors group-hover:text-blue"
-							{...i18n(next.title)}
-						>
-							{next.title.id}
+						<strong class="break-words font-display text-[clamp(28px,5vw,48px)] tracking-tight transition-colors group-hover:text-blue">
+							{t(next.title, lang)}
 						</strong>
 					</span>
 					<span
@@ -169,6 +164,6 @@ const next = site.work.projects[(index + 1) % site.work.projects.length];
 		</div>
 	</main>
 
-	<Footer />
+	<Footer lang={lang} />
 	<CursorGlow />
 </Layout>

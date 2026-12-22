@@ -1,0 +1,41 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Hero from '../../components/Hero.astro';
+import Marquee from '../../components/Marquee.astro';
+import About from '../../components/About.astro';
+import Journey from '../../components/Journey.astro';
+import Services from '../../components/Services.astro';
+import Skills from '../../components/Skills.astro';
+import Projects from '../../components/Projects.astro';
+import Stats from '../../components/Stats.astro';
+import Testimonials from '../../components/Testimonials.astro';
+import Contact from '../../components/Contact.astro';
+import Footer from '../../components/Footer.astro';
+import CursorGlow from '../../components/CursorGlow.astro';
+import { langs, site, t, type Lang } from '../../data/site';
+
+export function getStaticPaths() {
+	return langs.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Lang };
+---
+
+<Layout lang={lang} title={`${site.name} — ${t(site.role, lang)}`} description={t(site.hero.desc, lang)}>
+	<Nav lang={lang} />
+	<main class="relative z-[1]">
+		<Hero lang={lang} />
+		<Marquee />
+		<About lang={lang} />
+		<Journey lang={lang} />
+		<Services lang={lang} />
+		<Skills lang={lang} />
+		<Projects lang={lang} />
+		<Stats lang={lang} />
+		<Testimonials lang={lang} />
+		<Contact lang={lang} />
+	</main>
+	<Footer lang={lang} />
+	<CursorGlow />
+</Layout>

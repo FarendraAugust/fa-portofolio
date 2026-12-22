@@ -1,7 +1,10 @@
 export type L = { id: string; en: string };
+export type Lang = 'id' | 'en';
 
-/** Attributes for elements whose text the language toggle swaps. */
-export const i18n = (v: L) => ({ 'data-i18n': '', 'data-id': v.id, 'data-en': v.en });
+export const langs: Lang[] = ['en', 'id'];
+
+/** Pick a bilingual string for the current locale. */
+export const t = (value: L, lang: Lang) => value[lang];
 
 /** Shared labels for project detail pages. */
 export const labels = {
@@ -31,6 +34,12 @@ export const site = {
 		{ href: '#work', label: { id: 'Karya', en: 'Work' } as L },
 		{ href: '#contact', label: { id: 'Kontak', en: 'Contact' } as L },
 	],
+
+	cv: {
+		label: { id: 'Unduh CV', en: 'Download CV' } as L,
+		short: 'CV',
+		href: '/cv.pdf',
+	},
 
 	hero: {
 		eyebrow: { id: 'Terbuka untuk proyek', en: 'Open for projects' } as L,

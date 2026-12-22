@@ -1,6 +1,12 @@
 ---
-import { site, i18n } from '../data/site';
+import { site, t, type Lang } from '../data/site';
 import TechIcon from './TechIcon.astro';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
 ---
 
 <section class="relative overflow-hidden py-[clamp(72px,11vw,140px)]" id="contact">
@@ -16,7 +22,7 @@ import TechIcon from './TechIcon.astro';
 				<div class="mb-5 flex flex-col items-start gap-2.5 min-[721px]:flex-row min-[721px]:items-center min-[721px]:gap-3">
 					<span
 						class="inline-flex items-center rounded-full border-2 border-ink-soft bg-saw-yellow px-3 py-[5px] font-mono text-[11.5px] font-semibold uppercase tracking-[0.08em] text-ink-soft shadow-[2px_2px_0_var(--ink-soft)]"
-						{...i18n(site.contact.eyebrow)}>{site.contact.eyebrow.id}</span
+						>{t(site.contact.eyebrow, lang)}</span
 					>
 					<div
 						class="lottie group relative grid size-12 shrink-0 place-items-center"
@@ -32,11 +38,10 @@ import TechIcon from './TechIcon.astro';
 					</div>
 				</div>
 
-				<h2
-					class="max-w-[15ch] font-display text-[clamp(36px,6.5vw,76px)] font-bold leading-[1.08] text-ink-soft"
-					{...i18n(site.contact.title)}>{site.contact.title.id}</h2
-				>
-				<p class="mt-5 max-w-[46ch] text-ink-soft/80" {...i18n(site.contact.body)}>{site.contact.body.id}</p>
+				<h2 class="max-w-[15ch] font-display text-[clamp(36px,6.5vw,76px)] font-bold leading-[1.08] text-ink-soft">
+					{t(site.contact.title, lang)}
+				</h2>
+				<p class="mt-5 max-w-[46ch] text-ink-soft/80">{t(site.contact.body, lang)}</p>
 
 				<div class="mt-10 flex flex-wrap items-center justify-between gap-6">
 					<a

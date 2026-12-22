@@ -1,19 +1,22 @@
 ---
 import '../styles/global.css';
+import type { Lang } from '../data/site';
 
 interface Props {
+	lang?: Lang;
 	title?: string;
 	description?: string;
 }
 
 const {
+	lang = 'en',
 	title = 'Fariskha Agustino Farendra — Web & Mobile Developer · DevOps',
 	description = 'Portfolio of Fariskha Agustino Farendra: fast, accessible web interfaces with motion.',
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" class="overflow-x-clip">
+<html lang={lang} class="overflow-x-clip">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />

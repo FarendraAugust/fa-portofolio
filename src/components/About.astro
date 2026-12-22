@@ -1,5 +1,11 @@
 ---
-import { site, i18n } from '../data/site';
+import { site, t, type Lang } from '../data/site';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
 ---
 
 <section
@@ -12,15 +18,14 @@ import { site, i18n } from '../data/site';
 		<div data-reveal="left">
 			<span
 				class="inline-flex items-center rounded-full border-2 border-ink bg-saw-yellow px-3 py-[5px] font-mono text-[11.5px] font-semibold uppercase tracking-[0.08em] text-ink-soft shadow-[2px_2px_0_var(--ink-soft)]"
-				{...i18n(site.about.eyebrow)}>{site.about.eyebrow.id}</span
+				>{t(site.about.eyebrow, lang)}</span
 			>
 			<h2
 				class="mt-5 max-w-[16ch] font-display text-[clamp(36px,6vw,68px)] font-bold leading-[1.08] tracking-tight [text-wrap:balance]"
-				{...i18n(site.about.title)}
-				data-notation="about">{site.about.title.id}</h2
+				data-notation="about">{t(site.about.title, lang)}</h2
 			>
-			<p class="mt-5 max-w-[52ch] text-[clamp(17px,2vw,20px)] leading-[1.7] text-muted" {...i18n(site.about.body)}>
-				{site.about.body.id}
+			<p class="mt-5 max-w-[52ch] text-[clamp(17px,2vw,20px)] leading-[1.7] text-muted">
+				{t(site.about.body, lang)}
 			</p>
 		</div>
 
@@ -52,10 +57,8 @@ import { site, i18n } from '../data/site';
 				class="about__mini absolute -bottom-[18px] -right-1.5 z-[2] flex max-w-[210px] rotate-3 flex-col gap-1 border-2 border-ink-soft bg-saw-yellow p-4 text-xs text-ink-soft shadow-[5px_5px_0_var(--ink-soft)]"
 			>
 				<span class="text-xl leading-none" aria-hidden="true">✦</span>
-				<span {...i18n(site.location)}>{site.location.id}</span>
-				<small class="text-[11px] leading-[1.5] text-ink-soft/70" {...i18n(site.about.note)}>
-					{site.about.note.id}
-				</small>
+				<span>{t(site.location, lang)}</span>
+				<small class="text-[11px] leading-[1.5] text-ink-soft/70">{t(site.about.note, lang)}</small>
 			</div>
 
 			<span

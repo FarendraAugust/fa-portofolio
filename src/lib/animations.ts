@@ -1,7 +1,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { destroyNotations, initNotations } from './notation';
+import { initNotations } from './notation';
 import { destroyVanta, initVanta } from './vanta';
 import { destroyLottie, initLottie } from './lottie';
 
@@ -10,38 +10,6 @@ gsap.registerPlugin(ScrollTrigger);
 const root = document.documentElement;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-/* ---------- language toggle (always active) ---------- */
-function setLang(lang: 'id' | 'en') {
-	destroyNotations();
-	root.lang = lang;
-	document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
-		const text = el.dataset[lang];
-		if (text != null) el.textContent = text;
-	});
-	document.querySelectorAll<HTMLElement>('[data-lang-btn]').forEach((btn) => {
-		btn.setAttribute('aria-pressed', String(btn.dataset.langBtn === lang));
-	});
-	try {
-		localStorage.setItem('lang', lang);
-	} catch {
-		/* storage can be blocked */
-	}
-	initNotations();
-}
-
-let savedLang: string | null = null;
-try {
-	savedLang = localStorage.getItem('lang');
-} catch {
-	/* storage can be blocked */
-}
-
-setLang(savedLang === 'id' ? 'id' : 'en');
-
-document.querySelectorAll<HTMLElement>('[data-lang-btn]').forEach((btn) => {
-	btn.addEventListener('click', () => setLang(btn.dataset.langBtn === 'en' ? 'en' : 'id'));
-});
 
 /* ---------- theme toggle (always active) ---------- */
 const themeBtn = document.querySelector<HTMLElement>('[data-theme-btn]');
@@ -208,6 +176,8 @@ document.fonts.ready.then(() => ScrollTrigger.refresh());
 window.addEventListener('load', () => ScrollTrigger.refresh());
 
 function bootExtras() {
+	initNotations();
+
 	const idle = (fn: () => void) => {
 		const requestIdle = (
 			window as Window & {
