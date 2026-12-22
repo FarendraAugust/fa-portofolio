@@ -1,0 +1,51 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = 'Fariskha Agustino Farendra — Web Developer & DevOps',
+	description = 'Portfolio of Fariskha Agustino Farendra: fast, accessible web interfaces with motion.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content={description} />
+		<meta name="theme-color" content="#f2f7f5" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<script is:inline>
+			(() => {
+				try {
+					const saved = localStorage.getItem('theme');
+					const dark = saved === 'dark';
+					document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+				} catch {
+					document.documentElement.dataset.theme = 'light';
+				}
+			})();
+		</script>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+			rel="stylesheet"
+		/>
+		<title>{title}</title>
+	</head>
+	<body
+		class="m-0 min-h-svh overflow-x-clip bg-paper font-mono text-[15.5px] leading-[1.7] text-ink antialiased selection:bg-pink selection:text-ink-soft"
+	>
+		<div class="scroll-progress" data-progress aria-hidden="true"></div>
+		<slot />
+		<script>
+			import '../lib/animations';
+		</script>
+	</body>
+</html>

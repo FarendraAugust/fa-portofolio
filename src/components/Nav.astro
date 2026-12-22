@@ -1,0 +1,111 @@
+---
+import { site, i18n } from '../data/site';
+
+interface Props {
+	home?: boolean;
+}
+
+const { home = true } = Astro.props;
+const href = (target: string) => (home ? target : `/${target}`);
+---
+
+<header
+	class="site-header fixed inset-x-0 top-0 z-50 py-[18px] transition-[padding] duration-300 [view-transition-name:site-header] data-[scrolled=true]:py-2.5"
+>
+	<div
+		class="nav group mx-auto flex w-[calc(100%-2rem)] max-w-[1120px] items-center justify-between gap-4 rounded-full border-2 border-ink bg-surface py-2 pl-[18px] pr-2.5 shadow-hard-sm"
+		data-nav
+	>
+		<a class="nav__logo group/logo font-display text-[21px] font-bold tracking-tight no-underline" href={home ? '#top' : '/'} aria-label={site.name}>
+			{site.initials}<span
+				class="inline-block text-pink transition-transform duration-300 group-hover/logo:rotate-[18deg] group-hover/logo:scale-110"
+				>.</span
+			>
+		</a>
+
+		<nav
+			class="nav__links absolute inset-x-4 top-[calc(100%+6px)] z-40 flex -translate-y-2.5 flex-col gap-0.5 rounded-[22px] border-2 border-ink bg-surface p-3.5 opacity-0 shadow-hard transition-all duration-300 group-data-[open=true]:visible group-data-[open=true]:translate-y-0 group-data-[open=true]:opacity-100 lg:static lg:visible lg:translate-y-0 lg:flex-row lg:items-center lg:gap-1 lg:border-0 lg:bg-transparent lg:p-0 lg:opacity-100 lg:shadow-none"
+			id="primary-nav"
+			aria-label="Primary"
+		>
+			{
+				site.nav.map((item) => (
+					<a
+						class="rounded-full px-3.5 py-2 font-mono text-[12.5px] font-medium no-underline transition-colors hover:bg-peach hover:text-ink-soft max-lg:rounded-xl max-lg:px-3.5 max-lg:py-3 max-lg:text-base"
+						href={href(item.href)}
+						{...i18n(item.label)}
+					>
+						{item.label.id}
+					</a>
+				))
+			}
+		</nav>
+
+		<div class="flex items-center gap-2">
+			<div class="inline-flex rounded-full border-2 border-ink bg-surface p-[3px] shadow-hard-sm" role="group" aria-label="Language">
+				<button
+					type="button"
+					class="rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold text-muted transition-colors aria-pressed:bg-ink aria-pressed:text-paper"
+					data-lang-btn="id"
+					aria-pressed="false">ID</button
+				>
+				<button
+					type="button"
+					class="rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold text-muted transition-colors aria-pressed:bg-ink aria-pressed:text-paper"
+					data-lang-btn="en"
+					aria-pressed="true">EN</button
+				>
+			</div>
+
+			<button
+				type="button"
+				class="grid size-[38px] place-items-center rounded-full border-2 border-ink bg-surface text-ink shadow-hard-sm transition-transform hover:-translate-y-px hover:rotate-[-12deg] hover:text-saw-yellow"
+				data-theme-btn
+				aria-label="Ganti tema terang atau gelap"
+				aria-pressed="false"
+			>
+				<svg
+					class="theme-toggle__sun size-[17px] dark:hidden"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					aria-hidden="true"
+				>
+					<circle cx="12" cy="12" r="4"></circle>
+					<path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+					></path>
+				</svg>
+				<svg
+					class="theme-toggle__moon hidden size-[17px] dark:block"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+				</svg>
+			</button>
+
+			<button
+				type="button"
+				class="nav__burger flex size-[38px] flex-col items-center justify-center gap-[5px] rounded-xl border-2 border-ink bg-surface shadow-hard-sm lg:hidden"
+				data-menu-btn
+				aria-expanded="false"
+				aria-controls="primary-nav"
+				aria-label="Menu"
+			>
+				<span
+					class="block h-0.5 w-4 rounded bg-ink transition-transform duration-300 group-data-[open=true]:translate-y-[3.5px] group-data-[open=true]:rotate-45"
+				></span>
+				<span
+					class="block h-0.5 w-4 rounded bg-ink transition-transform duration-300 group-data-[open=true]:-translate-y-[3.5px] group-data-[open=true]:-rotate-45"
+				></span>
+			</button>
+		</div>
+	</div>
+</header>

@@ -1,0 +1,43 @@
+---
+interface Props {
+	class?: string;
+	large?: boolean;
+}
+
+const { class: className, large = false } = Astro.props;
+
+const heights = ['h-[38%]', 'h-[58%]', 'h-[44%]', 'h-[76%]', 'h-[62%]', 'h-[88%]'];
+---
+
+<div
+	class:list={[
+		'overflow-hidden rounded-[14px] border-2 border-[#3a332d] bg-[#fffdf7] shadow-[6px_6px_0_rgb(58_51_45/0.18)]',
+		className,
+	]}
+	aria-hidden="true"
+>
+	<div class="flex gap-1.5 border-b border-[#3a332d]/20 px-3 py-2.5">
+		<span class="size-2 rounded-full bg-saw-yellow"></span>
+		<span class="size-2 rounded-full bg-[#3a332d]/20"></span>
+		<span class="size-2 rounded-full bg-[#3a332d]/20"></span>
+	</div>
+	<div class:list={['grid grid-cols-[54px_1fr] gap-2.5 p-3', large && 'h-[clamp(160px,30vw,340px)]']}>
+		<div class="rounded-lg bg-gradient-to-b from-[#3a332d]/25 to-transparent"></div>
+		<div class="flex min-w-0 flex-col gap-2">
+			<div
+				class="flex flex-1 items-end gap-1.5 rounded-lg bg-[repeating-linear-gradient(0deg,rgb(58_51_45/0.12)_0_1px,transparent_1px_24px)] p-2.5 transition-transform duration-500 group-hover:scale-y-105"
+				data-mock-bars
+			>
+				{
+					heights.map((height) => (
+						<span class:list={['flex-1 rounded-t bg-gradient-to-t from-saw-yellow to-pink', height]}></span>
+					))
+				}
+			</div>
+			<div class="grid grid-cols-2 gap-2">
+				<span class="h-[26px] rounded-md bg-[#3a332d]/15"></span>
+				<span class="h-[26px] rounded-md bg-[#3a332d]/15"></span>
+			</div>
+		</div>
+	</div>
+</div>

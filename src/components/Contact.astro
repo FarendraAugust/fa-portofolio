@@ -1,0 +1,75 @@
+---
+import { site, i18n } from '../data/site';
+import TechIcon from './TechIcon.astro';
+---
+
+<section class="relative overflow-hidden py-[clamp(72px,11vw,140px)]" id="contact">
+	<div class="mx-auto w-full max-w-[1120px] px-5 sm:px-6 lg:px-10">
+		<div
+			class="relative overflow-hidden rounded-[36px] border-2 border-ink bg-purple p-[clamp(32px,6vw,72px)] text-ink-soft shadow-pop"
+			data-reveal="zoom"
+		>
+			<div class="contact__vanta pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-[inherit] opacity-30" data-vanta data-vanta-effect="dots" aria-hidden="true">
+			</div>
+
+			<div class="relative z-[1]">
+				<div class="mb-5 flex flex-col items-start gap-2.5 min-[721px]:flex-row min-[721px]:items-center min-[721px]:gap-3">
+					<span
+						class="inline-flex items-center rounded-full border-2 border-ink-soft bg-saw-yellow px-3 py-[5px] font-mono text-[11.5px] font-semibold uppercase tracking-[0.08em] text-ink-soft shadow-[2px_2px_0_var(--ink-soft)]"
+						{...i18n(site.contact.eyebrow)}>{site.contact.eyebrow.id}</span
+					>
+					<div
+						class="lottie group relative grid size-12 shrink-0 place-items-center"
+						data-lottie
+						data-lottie-speed="0.6"
+						data-lottie-direction="-1"
+						aria-hidden="true"
+					>
+						<span
+							class="lottie__fallback animate-[spark-spin_9s_linear_infinite] text-2xl leading-none text-saw-yellow group-data-[loaded=true]:hidden"
+							>✦</span
+						>
+					</div>
+				</div>
+
+				<h2
+					class="max-w-[15ch] font-display text-[clamp(36px,6.5vw,76px)] font-bold leading-[1.08] text-ink-soft"
+					{...i18n(site.contact.title)}>{site.contact.title.id}</h2
+				>
+				<p class="mt-5 max-w-[46ch] text-ink-soft/80" {...i18n(site.contact.body)}>{site.contact.body.id}</p>
+
+				<div class="mt-10 flex flex-wrap items-center justify-between gap-6">
+					<a
+						class="font-display text-[clamp(18px,3vw,28px)] font-semibold text-ink-soft underline decoration-saw-yellow decoration-[3px] underline-offset-4 transition-all hover:decoration-[6px]"
+						href={`mailto:${site.email}`}
+						data-magnetic
+						data-notation="contact">{site.email}</a
+					>
+
+					<ul class="flex list-none flex-wrap gap-2 p-0">
+						{
+							site.socials.map((social) => (
+								<li>
+									<a
+										class="group/social inline-flex items-center gap-2 rounded-full border-2 border-ink-soft bg-[#fffdf7] px-4 py-2 text-sm text-ink-soft no-underline transition-colors hover:bg-saw-yellow"
+										href={social.href}
+										target="_blank"
+										rel="noreferrer"
+										data-magnetic
+									>
+										<TechIcon
+											name={social.label}
+											size={15}
+											class="transition-transform duration-300 group-hover/social:-rotate-[8deg] group-hover/social:scale-110"
+										/>
+										{social.label}
+									</a>
+								</li>
+							))
+						}
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

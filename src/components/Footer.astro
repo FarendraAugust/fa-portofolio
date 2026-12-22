@@ -1,0 +1,36 @@
+---
+import { site, i18n } from '../data/site';
+import TechIcon from './TechIcon.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="relative z-[1] border-t-2 border-ink py-8 text-sm text-muted">
+	<div class="mx-auto flex w-full max-w-[1120px] flex-wrap items-center justify-between gap-3 px-5 sm:px-6 lg:px-10">
+		<span>
+			© {year} {site.name}. <span {...i18n(site.footer.note)}>{site.footer.note.id}</span>
+		</span>
+
+		<div class="flex items-center gap-4">
+			<div class="flex items-center gap-3">
+				{
+					site.socials.map((social) => (
+						<a
+							class="inline-flex text-muted transition-all duration-300 hover:-translate-y-0.5 hover:rotate-[-8deg] hover:text-purple"
+							href={social.href}
+							target="_blank"
+							rel="noreferrer"
+							aria-label={social.label}
+							data-magnetic
+						>
+							<TechIcon name={social.label} size={16} />
+						</a>
+					))
+				}
+			</div>
+			<a class="no-underline transition-colors hover:text-saw-yellow" href="#top" {...i18n(site.footer.back)}>
+				{site.footer.back.id}
+			</a>
+		</div>
+	</div>
+</footer>

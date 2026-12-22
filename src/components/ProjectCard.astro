@@ -1,0 +1,79 @@
+---
+import { i18n, labels } from '../data/site';
+import type { Project } from '../data/site';
+import Mock from './Mock.astro';
+import TechIcon from './TechIcon.astro';
+
+interface Props {
+	project: Project;
+	index?: number;
+	stacked?: boolean;
+	compact?: boolean;
+	class?: string;
+}
+
+const { project, index = 0, stacked = false, compact = false, class: className } = Astro.props;
+---
+
+<article
+	class:list={[
+		"project group relative grid grid-cols-1 gap-[clamp(24px,4vw,56px)] overflow-hidden rounded-[32px] border-2 border-ink-soft bg-[linear-gradient(135deg,var(--c1),var(--c2))] p-[clamp(24px,4vw,48px)] text-ink-soft shadow-pop after:pointer-events-none after:absolute after:inset-0 after:bg-[radial-gradient(400px_circle_at_var(--mx,50%)_var(--my,50%),rgb(255_255_255/0.55),transparent_60%)] after:opacity-0 after:transition-opacity after:duration-300 after:content-[''] hover:after:opacity-100",
+		!compact && 'min-[721px]:grid-cols-2',
+		stacked && 'sticky top-[calc(92px+var(--i)*24px)] z-[calc(var(--i)+1)] max-[720px]:relative max-[720px]:top-auto',
+		className,
+	]}
+	data-tilt
+	data-stacked={stacked ? 'true' : undefined}
+	style={`--i:${index}; --c1:${project.c1}; --c2:${project.c2};`}
+>
+	<div
+		class:list={[
+			'order-first self-center rounded-[22px] border-2 border-ink-soft bg-[rgb(255_253_247/0.6)] shadow-[4px_4px_0_rgb(58_51_45/0.18)] transition-transform duration-500 group-hover:-rotate-1 group-hover:scale-[1.02] min-[721px]:order-none',
+			compact ? 'p-3' : 'p-4',
+		]}
+		style={`view-transition-name: project-${project.slug};`}
+	>
+		<Mock />
+	</div>
+
+	<div class:list={['flex flex-col justify-center', compact ? 'gap-3' : 'gap-4']}>
+		<div class="flex items-center justify-between gap-3 font-display text-sm font-semibold">
+			<span class:list={['font-display leading-none', compact ? 'text-[clamp(24px,3vw,34px)]' : 'text-[clamp(30px,4vw,44px)]']}>{project.no}</span>
+			<span>{project.year}</span>
+		</div>
+
+		<h3 class:list={['font-display leading-[1.15]', compact ? 'text-[clamp(22px,3vw,34px)]' : 'text-[clamp(28px,4vw,46px)]']} {...i18n(project.title)}>
+			{project.title.id}
+		</h3>
+		<p class="max-w-[38ch] text-ink-soft/85" {...i18n(project.desc)}>
+			{project.desc.id}
+		</p>
+
+		<ul class="flex flex-wrap gap-2">
+			{
+				project.tags.map((tag) => (
+					<li class="group/tag inline-flex touch-manipulation select-none items-center gap-1.5 rounded-full border border-ink-soft bg-[rgb(255_253_247/0.5)] px-3 py-1 text-[13px] font-medium transition-colors active:bg-[#fffdf7]">
+						<TechIcon
+							name={tag}
+							size={13}
+							class="transition-all group-hover/tag:text-[var(--brand)] group-active/tag:scale-125 group-active/tag:text-[var(--brand)]"
+						/>
+						{tag}
+					</li>
+				))
+			}
+		</ul>
+
+		<a
+			class="mt-1 flex items-center justify-between gap-3 border-t-2 border-ink-soft/20 pt-4 font-display text-sm font-semibold text-ink-soft no-underline"
+			href={`/work/${project.slug}/`}
+			data-magnetic
+		>
+			<span {...i18n(labels.view)}>{labels.view.id}</span>
+			<span
+				class="inline-flex size-10 items-center justify-center rounded-full bg-ink-soft text-lg text-[#fffdf7] transition-transform group-hover:-rotate-45"
+				aria-hidden="true">→</span
+			>
+		</a>
+	</div>
+</article>

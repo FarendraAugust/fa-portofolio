@@ -1,0 +1,35 @@
+---
+import { site, i18n } from '../data/site';
+import ProjectCard from './ProjectCard.astro';
+
+const featured = site.work.projects.filter((project) => project.featured);
+const btn =
+	'inline-flex items-center justify-center gap-2.5 rounded-full border-2 border-ink bg-saw-yellow px-6 py-3.5 font-display text-sm font-semibold text-ink-soft shadow-hard-sm transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-pink hover:shadow-hard active:translate-x-0.5 active:translate-y-0.5 active:shadow-none';
+---
+
+<section class="relative py-[clamp(72px,11vw,140px)]" id="work">
+	<div class="mx-auto w-full max-w-[1120px] px-5 sm:px-6 lg:px-10">
+		<div class="mb-12" data-reveal="right">
+			<span
+				class="inline-flex items-center rounded-full border-2 border-ink bg-saw-yellow px-3 py-[5px] font-mono text-[11.5px] font-semibold uppercase tracking-[0.08em] text-ink-soft shadow-[2px_2px_0_var(--ink-soft)]"
+				{...i18n(site.work.eyebrow)}>{site.work.eyebrow.id}</span
+			>
+			<h2
+				class="mt-5 max-w-[16ch] font-display text-[clamp(36px,6vw,68px)] font-bold leading-[1.08] tracking-tight [text-wrap:balance]"
+				{...i18n(site.work.title)}
+				data-notation="work">{site.work.title.id}</h2
+			>
+		</div>
+
+		<div class="flex flex-col gap-8">
+			{featured.map((project, i) => <ProjectCard project={project} index={i} stacked />)}
+		</div>
+
+		<div class="mt-10 flex justify-center">
+			<a class={btn} href="/work/">
+				<span {...i18n(site.work.viewAll)}>{site.work.viewAll.id}</span>
+				<span aria-hidden="true">→</span>
+			</a>
+		</div>
+	</div>
+</section>

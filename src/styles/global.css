@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+:root {
+	color-scheme: light;
+	--paper: #f2f7f5;
+	--surface: #fffdf7;
+	--ink: #3a332d;
+	--ink-soft: #3a332d;
+	--muted: #5b5b5b;
+	--saw-yellow: #faae2b;
+	--peach: #ffd8bc;
+	--pink: #fe98a3;
+	--purple: #a683dd;
+	--green: #8bd3dd;
+	--mint: #98e8c1;
+	--blue: #108ee9;
+	--shadow-color: #cdb9e8;
+	--shadow-color-sm: #d8c8eb;
+	--shadow-color-pop: #cbb4e6;
+}
+
+[data-theme='dark'] {
+	color-scheme: dark;
+	--paper: #333333;
+	--surface: #3d3d3d;
+	--ink: #f2f7f5;
+	--muted: #c7cbc8;
+	--shadow-color: #faae2b;
+	--shadow-color-sm: #fe98a3;
+	--shadow-color-pop: #98e8c1;
+}
+
+@theme inline {
+	--color-paper: var(--paper);
+	--color-surface: var(--surface);
+	--color-ink: var(--ink);
+	--color-ink-soft: var(--ink-soft);
+	--color-muted: var(--muted);
+	--color-saw-yellow: var(--saw-yellow);
+	--color-peach: var(--peach);
+	--color-pink: var(--pink);
+	--color-purple: var(--purple);
+	--color-green: var(--green);
+	--color-mint: var(--mint);
+	--color-blue: var(--blue);
+
+	--font-display: 'Comfortaa', 'IBM Plex Mono', system-ui, sans-serif;
+	--font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', Menlo, monospace;
+
+	--shadow-hard: 6px 6px 0 var(--shadow-color);
+	--shadow-hard-sm: 4px 4px 0 var(--shadow-color-sm);
+	--shadow-pop: 8px 8px 0 var(--shadow-color-pop);
+}
+
+@layer base {
+	:focus-visible {
+		border-radius: 4px;
+		outline: 2px solid var(--saw-yellow);
+		outline-offset: 3px;
+	}
+
+	/* rough-notation draws its SVG relative to the target */
+	[data-notation] {
+		position: relative;
+	}
+}
+
+@keyframes spark-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes sticker-bob {
+	50% {
+		transform: translateY(-7px) rotate(-3deg);
+	}
+}
+
+@keyframes avatar-blink {
+	0%,
+	94%,
+	100% {
+		transform: scaleY(1);
+	}
+	96% {
+		transform: scaleY(0.1);
+	}
+}
+
+@keyframes scribble-wiggle {
+	50% {
+		transform: rotate(-4deg) translateY(-6px);
+	}
+}
+
+/* cross-document page transitions (progressively enhanced) */
+@view-transition {
+	navigation: auto;
+}
+
+.theme-transition::view-transition-old(root),
+.theme-transition::view-transition-new(root) {
+	animation: none;
+	mix-blend-mode: normal;
+}
+
+.theme-transition::view-transition-old(root) {
+	z-index: 1;
+}
+
+.theme-transition::view-transition-new(root) {
+	z-index: 2;
+}
+
+/* third-party surfaces */
+.lottie svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.vanta-canvas {
+	width: 100% !important;
+	height: 100% !important;
+}

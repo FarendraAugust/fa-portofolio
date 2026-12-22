@@ -1,0 +1,21 @@
+---
+import { site, i18n } from '../data/site';
+---
+
+<section class="border-y-2 border-ink bg-mint py-[clamp(72px,11vw,140px)] text-ink-soft" aria-label="Stats">
+	<div class="mx-auto grid w-full max-w-[1120px] grid-cols-1 gap-8 px-5 sm:px-6 lg:px-10 min-[561px]:grid-cols-3 min-[561px]:gap-6">
+		{
+			site.stats.map((stat, index) => (
+				<div class="group" data-reveal="zoom">
+					<div class="font-display text-[clamp(48px,8vw,92px)] font-bold leading-none tracking-[-0.04em] transition-transform duration-300 group-hover:-translate-y-1 group-hover:-rotate-1" data-notation={index === 0 ? 'stats' : undefined}>
+						<span data-count={stat.value}>{stat.value}</span>
+						<em class="not-italic">{stat.suffix}</em>
+					</div>
+					<div class="mt-4 text-[15px] text-ink-soft/70" {...i18n(stat.label)}>
+						{stat.label.id}
+					</div>
+				</div>
+			))
+		}
+	</div>
+</section>

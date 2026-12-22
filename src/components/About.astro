@@ -1,0 +1,67 @@
+---
+import { site, i18n } from '../data/site';
+---
+
+<section
+	class="about relative py-[clamp(72px,11vw,140px)] [background-image:radial-gradient(color-mix(in_srgb,var(--ink)_12%,transparent)_1px,transparent_1px)] [background-size:24px_24px]"
+	id="about"
+>
+	<div
+		class="mx-auto grid w-full max-w-[1120px] grid-cols-1 items-center gap-8 px-5 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-10"
+	>
+		<div data-reveal="left">
+			<span
+				class="inline-flex items-center rounded-full border-2 border-ink bg-saw-yellow px-3 py-[5px] font-mono text-[11.5px] font-semibold uppercase tracking-[0.08em] text-ink-soft shadow-[2px_2px_0_var(--ink-soft)]"
+				{...i18n(site.about.eyebrow)}>{site.about.eyebrow.id}</span
+			>
+			<h2
+				class="mt-5 max-w-[16ch] font-display text-[clamp(36px,6vw,68px)] font-bold leading-[1.08] tracking-tight [text-wrap:balance]"
+				{...i18n(site.about.title)}
+				data-notation="about">{site.about.title.id}</h2
+			>
+			<p class="mt-5 max-w-[52ch] text-[clamp(17px,2vw,20px)] leading-[1.7] text-muted" {...i18n(site.about.body)}>
+				{site.about.body.id}
+			</p>
+		</div>
+
+		<div
+			class="about__visual relative mx-auto mt-10 min-h-[320px] w-full max-w-[360px] lg:m-0 lg:min-h-[360px] lg:max-w-none"
+			data-reveal="right"
+		>
+			<div
+				class="about__polaroid group relative w-[min(270px,78%)] -rotate-3 rounded-md border-2 border-ink-soft bg-surface p-2.5 pb-11 shadow-[8px_8px_0_var(--ink-soft)] dark:border-ink dark:shadow-[8px_8px_0_var(--shadow-color)]"
+				data-tilt="soft"
+			>
+				<div class="border-2 border-ink-soft dark:border-ink">
+					<img
+						class="aspect-square w-full object-cover transition-transform duration-700 group-hover:scale-105"
+						src="/Fariskha-2.jpg"
+						alt={`Foto ${site.name}`}
+						width="2560"
+						height="1707"
+						loading="lazy"
+					/>
+				</div>
+				<span
+					class="absolute -top-3.5 left-3.5 -rotate-3 rounded border-2 border-ink-soft bg-saw-yellow px-2.5 py-0.5 font-display text-sm font-bold text-ink-soft"
+					>hello!</span
+				>
+			</div>
+
+			<div
+				class="about__mini absolute -bottom-[18px] -right-1.5 z-[2] flex max-w-[210px] rotate-3 flex-col gap-1 border-2 border-ink-soft bg-saw-yellow p-4 text-xs text-ink-soft shadow-[5px_5px_0_var(--ink-soft)]"
+			>
+				<span class="text-xl leading-none" aria-hidden="true">✦</span>
+				<span {...i18n(site.location)}>{site.location.id}</span>
+				<small class="text-[11px] leading-[1.5] text-ink-soft/70" {...i18n(site.about.note)}>
+					{site.about.note.id}
+				</small>
+			</div>
+
+			<span
+				class="absolute -top-3.5 right-[12%] -rotate-12 animate-[scribble-wiggle_7s_ease-in-out_infinite] font-display text-[54px] leading-none text-pink"
+				aria-hidden="true">〜</span
+			>
+		</div>
+	</div>
+</section>

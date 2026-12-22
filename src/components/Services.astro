@@ -1,0 +1,71 @@
+---
+import { site, i18n } from '../data/site';
+
+const backgrounds = ['bg-saw-yellow', 'bg-peach', 'bg-mint'];
+---
+
+<section class="relative py-[clamp(72px,11vw,140px)]" id="services">
+	<div class="mx-auto w-full max-w-[1120px] px-5 sm:px-6 lg:px-10">
+		<div data-reveal>
+			<span
+				class="inline-flex items-center rounded-full border-2 border-ink bg-saw-yellow px-3 py-[5px] font-mono text-[11.5px] font-semibold uppercase tracking-[0.08em] text-ink-soft shadow-[2px_2px_0_var(--ink-soft)]"
+				{...i18n(site.services.eyebrow)}>{site.services.eyebrow.id}</span
+			>
+			<h2
+				class="mt-5 max-w-[16ch] font-display text-[clamp(36px,6vw,68px)] font-bold leading-[1.08] tracking-tight [text-wrap:balance]"
+				{...i18n(site.services.title)} data-notation="services">{site.services.title.id}</h2
+			>
+		</div>
+
+		<div class="mt-[clamp(32px,5vw,48px)] grid grid-cols-1 gap-4 lg:grid-cols-3" data-reveal-group>
+			{
+				site.services.items.map((service, index) => (
+					<article
+						class:list={[
+							'group relative overflow-hidden rounded-3xl border-2 border-ink p-[clamp(22px,3vw,30px)] text-ink-soft shadow-hard-sm transition-transform before:pointer-events-none before:absolute before:inset-0 before:-translate-x-full before:bg-[linear-gradient(110deg,transparent,rgb(255_255_255/0.45),transparent)] before:transition-transform before:duration-700 before:content-[\'\'] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:rotate-[-0.5deg] hover:shadow-hard hover:before:translate-x-full',
+							backgrounds[index % backgrounds.length],
+						]}
+						data-tilt="soft"
+					>
+						<div class="mb-5 grid size-11 place-items-center rounded-xl border-2 border-ink bg-[#fffdf7] text-ink-soft shadow-[2px_2px_0_var(--ink-soft)] transition-transform group-hover:rotate-[-8deg] group-hover:scale-105">
+							{service.icon === 'design' && (
+								<svg class="size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+									<path d="M12 2 2 7l10 5 10-5-10-5Z" />
+									<path d="m2 17 10 5 10-5" />
+									<path d="m2 12 10 5 10-5" />
+								</svg>
+							)}
+							{service.icon === 'code' && (
+								<svg class="size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+									<path d="m8 6-6 6 6 6" />
+									<path d="m16 6 6 6-6 6" />
+									<path d="m14 4-4 16" />
+								</svg>
+							)}
+							{service.icon === 'gauge' && (
+								<svg class="size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+									<path d="M3.5 18a9 9 0 1 1 17 0" />
+									<path d="m12 14 8-8" />
+									<circle cx="12" cy="14" r="1.2" />
+								</svg>
+							)}
+							{service.icon === 'deploy' && (
+								<svg class="size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+									<path d="M12 16V4" />
+									<path d="m7 9 5-5 5 5" />
+									<path d="M4 20h16" />
+								</svg>
+							)}
+						</div>
+						<h3 class="mb-2 font-display text-[22px]" {...i18n(service.title)}>{service.title.id}</h3>
+						<p class="text-[15px] text-ink-soft/85" {...i18n(service.desc)}>{service.desc.id}</p>
+						<span
+							class="pointer-events-none absolute -bottom-7 -right-1 font-display text-8xl leading-none text-ink-soft opacity-0 transition-all duration-300 group-hover:-rotate-12 group-hover:opacity-15"
+							aria-hidden="true">↗</span
+						>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>

@@ -1,0 +1,102 @@
+---
+import { site, i18n } from '../data/site';
+import TechIcon from './TechIcon.astro';
+
+const { filters, items } = site.journey;
+---
+
+<section class="relative py-[clamp(72px,11vw,140px)]" id="journey">
+	<div class="mx-auto w-full max-w-[1120px] px-5 sm:px-6 lg:px-10">
+		<div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+			<div>
+				<span
+					class="inline-flex items-center rounded-full border-2 border-ink bg-saw-yellow px-3 py-[5px] font-mono text-[11.5px] font-semibold uppercase tracking-[0.08em] text-ink-soft shadow-[2px_2px_0_var(--ink-soft)]"
+					{...i18n(site.journey.eyebrow)}>{site.journey.eyebrow.id}</span
+				>
+				<h2
+					class="mt-5 max-w-[16ch] font-display text-[clamp(36px,6vw,68px)] font-bold leading-[1.08] tracking-tight [text-wrap:balance]"
+					{...i18n(site.journey.title)}
+					data-notation="journey">{site.journey.title.id}</h2
+				>
+			</div>
+
+			<div class="flex gap-1 rounded-full border-2 border-ink bg-surface p-1 shadow-[2px_2px_0_var(--ink-soft)]" role="group" aria-label="Filter">
+				<button
+					type="button"
+					class="journey__filter rounded-full px-4 py-2 font-mono text-xs text-muted transition-colors hover:text-ink aria-pressed:bg-saw-yellow aria-pressed:text-ink-soft"
+					data-journey-filter="all"
+					aria-pressed="true"
+					{...i18n(filters.all)}>{filters.all.id}</button
+				>
+				<button
+					type="button"
+					class="journey__filter rounded-full px-4 py-2 font-mono text-xs text-muted transition-colors hover:text-ink aria-pressed:bg-saw-yellow aria-pressed:text-ink-soft"
+					data-journey-filter="work"
+					aria-pressed="false"
+					{...i18n(filters.work)}>{filters.work.id}</button
+				>
+				<button
+					type="button"
+					class="journey__filter rounded-full px-4 py-2 font-mono text-xs text-muted transition-colors hover:text-ink aria-pressed:bg-saw-yellow aria-pressed:text-ink-soft"
+					data-journey-filter="study"
+					aria-pressed="false"
+					{...i18n(filters.study)}>{filters.study.id}</button
+				>
+			</div>
+		</div>
+
+		<div class="journey__timeline relative mt-[clamp(32px,5vw,56px)] pl-8">
+			<span class="absolute bottom-1.5 left-1.5 top-1.5 w-[3px] origin-top rounded bg-ink" data-journey-line aria-hidden="true"
+			></span>
+			{
+				items.map((item, index) => (
+					<div
+						class:list={[
+							`journey__item relative pb-7 last:pb-0 before:absolute before:left-[-32px] before:top-[26px] before:size-3 before:scale-[var(--dot-scale,1)] before:rounded-full before:border-[3px] before:border-paper before:shadow-[0_0_0_2px_var(--ink)] before:content-['']`,
+							item.type === 'study' ? 'before:bg-mint' : 'before:bg-saw-yellow',
+						]}
+						data-type={item.type}
+						data-journey-item
+						data-reveal={index % 2 ? 'left' : 'right'}
+					>
+						<div
+							class="group rounded-[20px] border-2 border-ink bg-surface p-[clamp(20px,3vw,28px)] shadow-hard-sm transition-all hover:-translate-y-0.5 hover:shadow-hard"
+							data-tilt="soft"
+						>
+							<div class="mb-2 flex flex-wrap items-center gap-2.5 text-[13px] text-muted">
+								<span>{item.period}</span>
+								<span
+									class="rounded-full border border-ink bg-mint px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-soft transition-transform group-hover:-rotate-3"
+									{...i18n(item.type === 'work' ? filters.work : filters.study)}
+								>
+									{item.type === 'work' ? filters.work.id : filters.study.id}
+								</span>
+							</div>
+							<h3 class="font-display text-[clamp(20px,3vw,26px)] leading-[1.15] transition-colors group-hover:text-purple" {...i18n(item.title)}>
+								{item.title.id}
+							</h3>
+							<p class="mt-0.5 inline-block rounded border border-ink bg-saw-yellow px-2 py-px font-display text-[15px] font-semibold text-ink-soft">
+								{item.org}
+							</p>
+							<p class="mt-2.5 max-w-[60ch] text-muted" {...i18n(item.desc)}>
+								{item.desc.id}
+							</p>
+							<ul class="mt-3.5 flex flex-wrap gap-1.5">
+								{item.tags.map((tag) => (
+									<li class="group/tag inline-flex select-none touch-manipulation items-center gap-1.5 rounded-full border border-ink bg-surface px-2.5 py-0.5 text-xs text-muted transition-colors active:bg-peach active:text-ink-soft">
+										<TechIcon
+											name={tag}
+											size={14}
+											class="transition-all group-hover/tag:text-[var(--brand)] group-active/tag:scale-125 group-active/tag:text-[var(--brand)]"
+										/>
+										{tag}
+									</li>
+								))}
+							</ul>
+						</div>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</section>

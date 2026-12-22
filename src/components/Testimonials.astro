@@ -1,0 +1,54 @@
+---
+import { site, i18n } from '../data/site';
+
+const backgrounds = ['bg-pink', 'bg-purple', 'bg-green'];
+---
+
+<section class="relative py-[clamp(72px,11vw,140px)]" id="testimonials">
+	<div class="mx-auto w-full max-w-[1120px] px-5 sm:px-6 lg:px-10">
+		<div data-reveal>
+			<span
+				class="inline-flex items-center rounded-full border-2 border-ink bg-saw-yellow px-3 py-[5px] font-mono text-[11.5px] font-semibold uppercase tracking-[0.08em] text-ink-soft shadow-[2px_2px_0_var(--ink-soft)]"
+				{...i18n(site.testimonials.eyebrow)}>{site.testimonials.eyebrow.id}</span
+			>
+			<h2
+				class="mt-5 max-w-[16ch] font-display text-[clamp(36px,6vw,68px)] font-bold leading-[1.08] tracking-tight [text-wrap:balance]"
+				{...i18n(site.testimonials.title)}
+				data-notation="testimonials">{site.testimonials.title.id}</h2
+			>
+		</div>
+
+		<div class="mt-[clamp(32px,5vw,48px)] grid grid-cols-1 gap-4 lg:grid-cols-3" data-reveal-group>
+			{
+				site.testimonials.items.map((item, index) => (
+					<figure
+						class:list={[
+							'group relative flex min-h-[280px] flex-col justify-between gap-5 rounded-3xl border-2 border-ink p-[clamp(22px,3vw,30px)] pt-8 text-ink-soft shadow-hard-sm transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:rotate-[-0.4deg] hover:shadow-hard',
+							backgrounds[index % backgrounds.length],
+						]}
+						data-tilt="soft"
+					>
+						<blockquote
+							class="relative pt-[38px] text-[15.5px] leading-[1.7] before:absolute before:left-0 before:-top-1.5 before:text-[38px] before:leading-none before:text-ink-soft before:transition-transform before:content-['“'] group-hover:before:-rotate-6 group-hover:before:scale-110"
+							{...i18n(item.quote)}
+						>
+							{item.quote.id}
+						</blockquote>
+						<figcaption class="mt-auto flex items-center gap-3 border-t border-ink-soft/20 pt-4">
+							<span
+								class="grid size-10 place-items-center rounded-full border-2 border-ink-soft bg-saw-yellow font-display text-[13px] font-bold text-ink-soft transition-transform duration-300 group-hover:-rotate-[8deg] group-hover:scale-110"
+								aria-hidden="true"
+							>
+								{item.initials}
+							</span>
+							<span class="flex flex-col leading-[1.4]">
+								<span class="text-[15px] font-semibold">{item.name}</span>
+								<span class="mt-0.5 text-[13px] text-ink-soft" {...i18n(item.role)}>{item.role.id}</span>
+							</span>
+						</figcaption>
+					</figure>
+				))
+			}
+		</div>
+	</div>
+</section>

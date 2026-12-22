@@ -1,0 +1,462 @@
+export type L = { id: string; en: string };
+
+/** Attributes for elements whose text the language toggle swaps. */
+export const i18n = (v: L) => ({ 'data-i18n': '', 'data-id': v.id, 'data-en': v.en });
+
+/** Shared labels for project detail pages. */
+export const labels = {
+	role: { id: 'Peran', en: 'Role' } as L,
+	client: { id: 'Klien', en: 'Client' } as L,
+	year: { id: 'Tahun', en: 'Year' } as L,
+	stack: { id: 'Stack', en: 'Stack' } as L,
+	problem: { id: 'Masalah', en: 'Problem' } as L,
+	solution: { id: 'Solusi', en: 'Solution' } as L,
+	result: { id: 'Hasil', en: 'Result' } as L,
+	next: { id: 'Proyek berikutnya', en: 'Next project' } as L,
+	back: { id: 'Kembali ke karya', en: 'Back to work' } as L,
+	view: { id: 'Lihat detail', en: 'View case study' } as L,
+};
+
+export const site = {
+	name: 'Fariskha Agustino Farendra',
+	initials: 'FAF',
+	email: 'hello@fariskha.dev',
+	location: { id: 'Jakarta, Indonesia', en: 'Jakarta, Indonesia' } as L,
+	role: { id: 'Web Developer & DevOps', en: 'Web Developer & DevOps' } as L,
+
+	nav: [
+		{ href: '#about', label: { id: 'Tentang', en: 'About' } as L },
+		{ href: '#journey', label: { id: 'Perjalanan', en: 'Journey' } as L },
+		{ href: '#services', label: { id: 'Layanan', en: 'Services' } as L },
+		{ href: '#work', label: { id: 'Karya', en: 'Work' } as L },
+		{ href: '#contact', label: { id: 'Kontak', en: 'Contact' } as L },
+	],
+
+	hero: {
+		eyebrow: { id: 'Terbuka untuk proyek', en: 'Open for projects' } as L,
+		line1: { id: 'Bangun web', en: 'Build web' } as L,
+		line2: { id: 'yang hidup.', en: 'that lives.' } as L,
+		desc: {
+			id: 'Saya merancang dan membangun antarmuka web yang cepat, aksesibel, dan terasa menyenangkan dipakai.',
+			en: 'I design and build fast, accessible web interfaces that feel good to use.',
+		} as L,
+		cta: { id: 'Lihat karya', en: 'See work' } as L,
+		cta2: { id: 'Hubungi saya', en: 'Contact me' } as L,
+	},
+
+	marquee: ['DESIGN', 'MOTION', 'CODE', 'ASTRO', 'TYPESCRIPT', 'INTERFACE'],
+
+	about: {
+		eyebrow: { id: 'Tentang', en: 'About' } as L,
+		title: { id: 'Detail kecil, rasa besar.', en: 'Small details, big feel.' } as L,
+		body: {
+			id: 'Developer yang peduli pada detail: tipografi, gerak, dan performa. Saya suka membuat halaman yang terasa ringan tapi berkarakter. Placeholder: ganti teks ini dengan cerita kamu di src/data/site.ts.',
+			en: 'A developer who cares about the details: typography, motion, and performance. I like making pages that feel light but have character. Placeholder: replace this text with your story in src/data/site.ts.',
+		} as L,
+		note: { id: '5 tahun membuat produk digital', en: '5 years building digital products' } as L,
+	},
+
+	journey: {
+		eyebrow: { id: 'Perjalanan', en: 'Journey' } as L,
+		title: { id: 'Kerja dan studi.', en: 'Work and study.' } as L,
+		filters: {
+			all: { id: 'Semua', en: 'All' } as L,
+			work: { id: 'Kerja', en: 'Work' } as L,
+			study: { id: 'Studi', en: 'Study' } as L,
+		},
+		items: [
+			{
+				type: 'work',
+				period: '2024 — Sekarang',
+				title: { id: 'Senior Frontend Engineer', en: 'Senior Frontend Engineer' } as L,
+				org: 'Studio Placeholder',
+				desc: {
+					id: 'Memimpin pembangunan design system dan halaman marketing. Fokus pada performa dan aksesibilitas.',
+					en: 'Led the design system and marketing pages. Focused on performance and accessibility.',
+				} as L,
+				tags: ['Astro', 'TypeScript', 'GSAP'],
+			},
+			{
+				type: 'work',
+				period: '2022 — 2024',
+				title: { id: 'Frontend Developer', en: 'Frontend Developer' } as L,
+				org: 'Agency Placeholder',
+				desc: {
+					id: 'Membangun puluhan landing page dan aplikasi internal untuk klien lokal.',
+					en: 'Built dozens of landing pages and internal apps for local clients.',
+				} as L,
+				tags: ['React', 'Tailwind', 'Node.js'],
+			},
+			{
+				type: 'work',
+				period: '2020 — 2022',
+				title: { id: 'Freelance Web Developer', en: 'Freelance Web Developer' } as L,
+				org: 'Mandiri',
+				desc: {
+					id: 'Mengerjakan website UMKM, portfolio, dan toko online kecil.',
+					en: 'Built small business sites, portfolios, and small online stores.',
+				} as L,
+				tags: ['WordPress', 'JavaScript', 'Figma'],
+			},
+			{
+				type: 'study',
+				period: '2016 — 2020',
+				title: { id: 'S1 Informatika', en: 'B.Sc. Computer Science' } as L,
+				org: 'Universitas Placeholder',
+				desc: {
+					id: 'Fokus rekayasa perangkat lunak dan interaksi manusia-komputer.',
+					en: 'Focused on software engineering and human-computer interaction.',
+				} as L,
+				tags: ['HCI', 'Algoritma', 'Basis data'],
+			},
+			{
+				type: 'study',
+				period: '2020',
+				title: { id: 'Bootcamp UI/UX', en: 'UI/UX Bootcamp' } as L,
+				org: 'Placeholder Academy',
+				desc: {
+					id: 'Riset pengguna, wireframe, dan prototipe untuk studi kasus produk.',
+					en: 'User research, wireframes, and prototypes for product case studies.',
+				} as L,
+				tags: ['Figma', 'Research'],
+			},
+			{
+				type: 'study',
+				period: '2023',
+				title: { id: 'Sertifikasi Web Accessibility', en: 'Web Accessibility Certification' } as L,
+				org: 'Placeholder Institute',
+				desc: {
+					id: 'Praktik WCAG, semantik HTML, dan pengujian dengan screen reader.',
+					en: 'WCAG practice, semantic HTML, and screen reader testing.',
+				} as L,
+				tags: ['WCAG', 'ARIA'],
+			},
+		],
+	},
+
+	services: {
+		eyebrow: { id: 'Layanan', en: 'Services' } as L,
+		title: { id: 'Yang bisa saya bantu.', en: 'What I can help with.' } as L,
+		items: [
+			{
+				icon: 'design',
+				title: { id: 'Desain Antarmuka', en: 'Interface Design' } as L,
+				desc: {
+					id: 'Wireframe, prototipe, dan design system yang konsisten.',
+					en: 'Wireframes, prototypes, and a consistent design system.',
+				} as L,
+			},
+			{
+				icon: 'code',
+				title: { id: 'Pengembangan Web', en: 'Web Development' } as L,
+				desc: {
+					id: 'Website cepat dan aksesibel dengan Astro, React, atau TypeScript.',
+					en: 'Fast, accessible websites with Astro, React, or TypeScript.',
+				} as L,
+			},
+			{
+				icon: 'deploy',
+				title: { id: 'DevOps & Deployment', en: 'DevOps & Deployment' } as L,
+				desc: {
+					id: 'CI/CD, container, server, dan monitoring agar rilis aman dan cepat.',
+					en: 'CI/CD, containers, servers, and monitoring so releases ship safely and fast.',
+				} as L,
+			},
+		],
+	},
+
+	skills: {
+		eyebrow: { id: 'Keahlian', en: 'Skills' } as L,
+		title: { id: 'Alat kerja sehari-hari.', en: 'Everyday tools.' } as L,
+		items: [
+			'Astro',
+			'TypeScript',
+			'React',
+			'Tailwind',
+			'GSAP',
+			'Figma',
+			'Node.js',
+			'PostgreSQL',
+			'Docker',
+			'Kubernetes',
+			'GitHub Actions',
+			'Terraform',
+			'Nginx',
+			'Cloudflare',
+		],
+	},
+
+	work: {
+		eyebrow: { id: 'Karya', en: 'Work' } as L,
+		title: { id: 'Proyek pilihan.', en: 'Selected projects.' } as L,
+		viewAll: { id: 'Lihat semua project', en: 'View all projects' } as L,
+		archiveTitle: { id: 'Semua project.', en: 'All projects.' } as L,
+		archiveDesc: {
+			id: 'Arsip lengkap project, eksperimen, dan pekerjaan klien.',
+			en: 'A full archive of projects, experiments, and client work.',
+		} as L,
+		projects: [
+			{
+				slug: 'analytics-dashboard',
+				featured: true,
+				no: '01',
+				title: { id: 'Dasbor Analitik', en: 'Analytics Dashboard' } as L,
+				desc: {
+					id: 'Dasbor realtime dengan grafik interaktif dan mode gelap.',
+					en: 'Realtime dashboard with interactive charts and dark mode.',
+				} as L,
+				tags: ['Astro', 'TypeScript', 'Chart'],
+				year: '2026',
+				client: 'Placeholder Corp',
+				role: { id: 'Frontend Lead', en: 'Frontend Lead' } as L,
+				stack: ['Astro', 'TypeScript', 'D3', 'Tailwind'],
+				problem: {
+					id: 'Tim ops butuh satu layar untuk memantau metrik tanpa reload, tetapi data lama tersebar di banyak spreadsheet.',
+					en: 'The ops team needed one screen to watch metrics without reloading, but old data was spread across many spreadsheets.',
+				} as L,
+				solution: {
+					id: 'Saya membangun dasbor modular dengan komponen chart ringan, filter tersimpan di URL, dan mode gelap penuh.',
+					en: 'I built a modular dashboard with lightweight chart components, filters stored in the URL, and full dark mode.',
+				} as L,
+				result: {
+					id: 'Waktu cek metrik turun dari 15 menit menjadi di bawah 1 menit.',
+					en: 'Metric-checking time dropped from 15 minutes to under 1 minute.',
+				} as L,
+				metrics: [
+					{ value: '92%', label: { id: 'Skor Lighthouse', en: 'Lighthouse score' } as L },
+					{ value: '1 mnt', label: { id: 'Waktu cek metrik', en: 'Metric check time' } as L },
+				],
+				c1: '#FAAE2B',
+				c2: '#FFD8BC',
+			},
+			{
+				slug: 'coffee-store',
+				featured: true,
+				no: '02',
+				title: { id: 'Toko Kopi', en: 'Coffee Store' } as L,
+				desc: {
+					id: 'E-commerce kecil dengan checkout cepat dan animasi halus.',
+					en: 'Small e-commerce with fast checkout and smooth animations.',
+				} as L,
+				tags: ['React', 'Node.js', 'Stripe'],
+				year: '2025',
+				client: 'Placeholder Roastery',
+				role: { id: 'Fullstack Developer', en: 'Fullstack Developer' } as L,
+				stack: ['React', 'Node.js', 'Stripe', 'PostgreSQL'],
+				problem: {
+					id: 'Pesanan kopi masuk lewat DM dan sering salah catat.',
+					en: 'Coffee orders came through DMs and were often recorded wrong.',
+				} as L,
+				solution: {
+					id: 'Katalog, keranjang, dan pembayaran online dengan konfirmasi otomatis.',
+					en: 'Catalog, cart, and online payment with automatic confirmation.',
+				} as L,
+				result: {
+					id: 'Pesanan manual turun 80% dan checkout rata-rata 40 detik.',
+					en: 'Manual orders dropped 80% and checkout averaged 40 seconds.',
+				} as L,
+				metrics: [
+					{ value: '80%', label: { id: 'Pesanan manual turun', en: 'Fewer manual orders' } as L },
+					{ value: '40 dtk', label: { id: 'Rata-rata checkout', en: 'Average checkout' } as L },
+				],
+				c1: '#FE98A3',
+				c2: '#A683DD',
+			},
+			{
+				slug: 'notes-app',
+				featured: true,
+				no: '03',
+				title: { id: 'Aplikasi Catatan', en: 'Notes App' } as L,
+				desc: {
+					id: 'Catatan offline-first dengan pencarian instan.',
+					en: 'Offline-first notes with instant search.',
+				} as L,
+				tags: ['Svelte', 'SQLite', 'PWA'],
+				year: '2025',
+				client: 'Personal Project',
+				role: { id: 'Designer & Developer', en: 'Designer & Developer' } as L,
+				stack: ['Svelte', 'SQLite', 'PWA', 'Vite'],
+				problem: {
+					id: 'Butuh catatan yang tetap jalan tanpa internet dan cepat dicari.',
+					en: 'Needed notes that work offline and stay fast to search.',
+				} as L,
+				solution: {
+					id: 'Penyimpanan lokal SQLite, indeks pencarian, dan sinkronisasi opsional.',
+					en: 'Local SQLite storage, a search index, and optional sync.',
+				} as L,
+				result: {
+					id: 'Pencarian di bawah 20 ms untuk 10.000 catatan.',
+					en: 'Search under 20 ms for 10,000 notes.',
+				} as L,
+				metrics: [
+					{ value: '<20 ms', label: { id: 'Waktu pencarian', en: 'Search time' } as L },
+					{ value: '100%', label: { id: 'Bisa offline', en: 'Offline capable' } as L },
+				],
+				c1: '#98E8C1',
+				c2: '#8BD3DD',
+			},
+			{
+				slug: 'api-gateway',
+				no: '04',
+				featured: false,
+				title: { id: 'Gateway API', en: 'API Gateway' } as L,
+				desc: {
+					id: 'Gateway ringan untuk auth, rate limit, dan logging.',
+					en: 'Lightweight gateway for auth, rate limits, and logging.',
+				} as L,
+				tags: ['Node.js', 'Docker', 'Nginx'],
+				year: '2024',
+				client: 'Placeholder Fintech',
+				role: { id: 'Backend & DevOps', en: 'Backend & DevOps' } as L,
+				stack: ['Node.js', 'Docker', 'Nginx', 'PostgreSQL'],
+				problem: {
+					id: 'Layanan internal saling memanggil langsung, tanpa auth terpusat dan tanpa batas request.',
+					en: 'Internal services called each other directly, with no central auth or request limits.',
+				} as L,
+				solution: {
+					id: 'Satu gateway dengan verifikasi token, rate limit per klien, log terstruktur, dan container terpisah.',
+					en: 'One gateway with token verification, per-client rate limits, structured logs, and separate containers.',
+				} as L,
+				result: {
+					id: 'Latensi tambahan di bawah 12 ms dan insiden auth turun drastis.',
+					en: 'Added latency under 12 ms and auth incidents dropped sharply.',
+				} as L,
+				metrics: [
+					{ value: '12 ms', label: { id: 'Latensi tambahan', en: 'Added latency' } as L },
+					{ value: '99.9%', label: { id: 'Uptime', en: 'Uptime' } as L },
+				],
+				c1: '#FFD8BC',
+				c2: '#FAAE2B',
+			},
+			{
+				slug: 'portfolio-cms',
+				no: '05',
+				featured: false,
+				title: { id: 'CMS Portofolio', en: 'Portfolio CMS' } as L,
+				desc: {
+					id: 'CMS ringan agar konten portofolio bisa diubah tanpa deploy.',
+					en: 'Lightweight CMS so portfolio content changes without a deploy.',
+				} as L,
+				tags: ['Astro', 'TypeScript', 'SQLite'],
+				year: '2024',
+				client: 'Personal Project',
+				role: { id: 'Fullstack Developer', en: 'Fullstack Developer' } as L,
+				stack: ['Astro', 'TypeScript', 'SQLite', 'Cloudflare'],
+				problem: {
+					id: 'Setiap ganti teks atau project harus edit kode dan deploy ulang.',
+					en: 'Every text or project change meant editing code and redeploying.',
+				} as L,
+				solution: {
+					id: 'Panel admin kecil dengan editor markdown, draft, dan preview sebelum publish.',
+					en: 'A small admin panel with a markdown editor, drafts, and preview before publishing.',
+				} as L,
+				result: {
+					id: 'Waktu update konten turun dari 30 menit menjadi 2 menit.',
+					en: 'Content update time dropped from 30 minutes to 2 minutes.',
+				} as L,
+				metrics: [
+					{ value: '2 mnt', label: { id: 'Update konten', en: 'Content update' } as L },
+					{ value: '0', label: { id: 'Deploy manual', en: 'Manual deploys' } as L },
+				],
+				c1: '#FE98A3',
+				c2: '#FFD8BC',
+			},
+			{
+				slug: 'cicd-pipeline',
+				no: '06',
+				featured: false,
+				title: { id: 'Pipeline CI/CD', en: 'CI/CD Pipeline' } as L,
+				desc: {
+					id: 'Pipeline build, test, dan deploy otomatis ke staging dan produksi.',
+					en: 'Automated build, test, and deploy pipeline to staging and production.',
+				} as L,
+				tags: ['GitHub Actions', 'Docker', 'Terraform'],
+				year: '2023',
+				client: 'Placeholder SaaS',
+				role: { id: 'DevOps Engineer', en: 'DevOps Engineer' } as L,
+				stack: ['GitHub Actions', 'Docker', 'Terraform', 'Kubernetes'],
+				problem: {
+					id: 'Deploy manual lewat SSH rawan salah dan tidak bisa diulang.',
+					en: 'Manual SSH deploys were error-prone and not reproducible.',
+				} as L,
+				solution: {
+					id: 'Pipeline dengan test, image container, environment staging, approval, lalu rollout produksi.',
+					en: 'Pipeline with tests, container images, a staging environment, approval, then production rollout.',
+				} as L,
+				result: {
+					id: 'Deploy dari 40 menit jadi 6 menit, tanpa downtime.',
+					en: 'Deploys went from 40 minutes to 6 minutes, with no downtime.',
+				} as L,
+				metrics: [
+					{ value: '6 mnt', label: { id: 'Waktu deploy', en: 'Deploy time' } as L },
+					{ value: '0 dtk', label: { id: 'Downtime', en: 'Downtime' } as L },
+				],
+				c1: '#8BD3DD',
+				c2: '#98E8C1',
+			},
+		],
+	},
+
+	stats: [
+		{ value: 5, suffix: '+', label: { id: 'Tahun pengalaman', en: 'Years experience' } as L },
+		{ value: 32, suffix: '+', label: { id: 'Proyek selesai', en: 'Projects shipped' } as L },
+		{ value: 14, suffix: '', label: { id: 'Klien senang', en: 'Happy clients' } as L },
+	],
+
+	testimonials: {
+		eyebrow: { id: 'Testimoni', en: 'Testimonials' } as L,
+		title: { id: 'Kata mereka.', en: 'What they say.' } as L,
+		items: [
+			{
+				quote: {
+					id: 'Komunikasinya jelas dan hasilnya rapi. Halaman kami jauh lebih cepat.',
+					en: 'Clear communication and clean results. Our pages are much faster.',
+				} as L,
+				name: 'Placeholder Name',
+				role: { id: 'Founder, Studio A', en: 'Founder, Studio A' } as L,
+				initials: 'PN',
+			},
+			{
+				quote: {
+					id: 'Detail kecil yang kami tidak minta justru yang membuat situs terasa mahal.',
+					en: 'The small details we did not ask for are what make the site feel premium.',
+				} as L,
+				name: 'Placeholder Name',
+				role: { id: 'Marketing Lead, B', en: 'Marketing Lead, B' } as L,
+				initials: 'PN',
+			},
+			{
+				quote: {
+					id: 'Tepat waktu, terdokumentasi, dan mudah dilanjutkan tim internal.',
+					en: 'On time, documented, and easy for our internal team to continue.',
+				} as L,
+				name: 'Placeholder Name',
+				role: { id: 'CTO, Startup C', en: 'CTO, Startup C' } as L,
+				initials: 'PN',
+			},
+		],
+	},
+
+	contact: {
+		eyebrow: { id: 'Kontak', en: 'Contact' } as L,
+		title: { id: 'Punya ide? Mari bicara.', en: 'Got an idea? Let’s talk.' } as L,
+		body: {
+			id: 'Kirim email atau sapa di media sosial. Biasanya saya balas dalam satu hari kerja.',
+			en: 'Send an email or say hi on social media. I usually reply within one business day.',
+		} as L,
+		cta: { id: 'Kirim email', en: 'Send email' } as L,
+	},
+
+	socials: [
+		{ label: 'GitHub', href: 'https://github.com/' },
+		{ label: 'LinkedIn', href: 'https://linkedin.com/' },
+		{ label: 'Instagram', href: 'https://instagram.com/' },
+	],
+
+	footer: {
+		note: { id: 'Dibuat dengan Astro, GSAP, dan banyak kopi.', en: 'Made with Astro, GSAP, and lots of coffee.' } as L,
+		back: { id: 'Ke atas', en: 'Back to top' } as L,
+	},
+};
+
+export type Project = (typeof site.work.projects)[number];

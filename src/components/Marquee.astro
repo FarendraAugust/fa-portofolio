@@ -1,0 +1,21 @@
+---
+import { site } from '../data/site';
+
+const group = [...site.marquee, ...site.marquee];
+---
+
+<div class="overflow-hidden border-y-2 border-ink bg-saw-yellow py-3.5" aria-hidden="true">
+	<div class="flex w-max will-change-transform" data-marquee>
+		{
+			[0, 1].map(() => (
+				<div class="flex shrink-0 items-center">
+					{group.map((text) => (
+						<span class="flex items-center gap-7 whitespace-nowrap pr-7 font-display text-[clamp(22px,3vw,34px)] font-bold tracking-tight text-ink-soft after:text-[0.8em] after:text-ink-soft after:content-['✳'] even:opacity-[0.42]">
+							{text}
+						</span>
+					))}
+				</div>
+			))
+		}
+	</div>
+</div>
