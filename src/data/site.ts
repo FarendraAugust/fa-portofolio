@@ -89,7 +89,7 @@ export const site = {
 			},
 			{
 				type: 'work',
-				period: '2026',
+				period: 'November 2026',
 				title: { id: 'Mentor Bootcamp LKS IT NSA', en: 'LKS IT NSA Bootcamp Mentor' } as L,
 				org: 'PT. Universal Big Data',
 				logo: '/logos/ubig-icon.png',
@@ -113,10 +113,10 @@ export const site = {
 			},
 			{
 				type: 'org',
-				period: '2024 — 2027',
+				period: '2024 — 2026',
 				title: { id: 'Anggota OSIS', en: 'Student Council Member' } as L,
 				org: 'SMKN 1 Boyolangu',
-				logo: '/logos/osis.png',
+				logo: '/logos/osis.jpg',
 				desc: {
 					id: 'Anggota OSIS SMKN 1 Boyolangu. Terlibat dalam kegiatan sekolah, koordinasi acara, dan kerja tim.',
 					en: 'Student council member at SMKN 1 Boyolangu. Involved in school events, coordination, and teamwork.',
