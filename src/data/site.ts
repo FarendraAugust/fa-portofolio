@@ -79,6 +79,7 @@ export const site = {
 				period: '2024 — Sekarang',
 				title: { id: 'DevOps Engineer', en: 'DevOps Engineer' } as L,
 				org: 'Studio Placeholder',
+				logo: '',
 				desc: {
 					id: 'Mengelola pipeline deploy, container, dan monitoring. Fokus pada rilis yang aman dan bisa diulang.',
 					en: 'Managed deploy pipelines, containers, and monitoring. Focused on safe, repeatable releases.',
@@ -90,6 +91,7 @@ export const site = {
 				period: '2022 — 2024',
 				title: { id: 'Web & Mobile Developer', en: 'Web & Mobile Developer' } as L,
 				org: 'Agency Placeholder',
+				logo: '',
 				desc: {
 					id: 'Membangun website dan aplikasi mobile untuk klien lokal.',
 					en: 'Built websites and mobile apps for local clients.',
@@ -101,6 +103,7 @@ export const site = {
 				period: '2020 — 2022',
 				title: { id: 'Freelance Developer', en: 'Freelance Developer' } as L,
 				org: 'Mandiri',
+				logo: '',
 				desc: {
 					id: 'Mengerjakan website UMKM, portfolio, dan toko online kecil.',
 					en: 'Built small business sites, portfolios, and small online stores.',
@@ -112,6 +115,7 @@ export const site = {
 				period: '2016 — 2020',
 				title: { id: 'S1 Informatika', en: 'B.Sc. Computer Science' } as L,
 				org: 'Universitas Placeholder',
+				logo: '',
 				desc: {
 					id: 'Fokus rekayasa perangkat lunak dan interaksi manusia-komputer.',
 					en: 'Focused on software engineering and human-computer interaction.',
@@ -123,6 +127,7 @@ export const site = {
 				period: '2020',
 				title: { id: 'Bootcamp UI/UX', en: 'UI/UX Bootcamp' } as L,
 				org: 'Placeholder Academy',
+				logo: '',
 				desc: {
 					id: 'Riset pengguna, wireframe, dan prototipe untuk studi kasus produk.',
 					en: 'User research, wireframes, and prototypes for product case studies.',
@@ -134,6 +139,7 @@ export const site = {
 				period: '2023',
 				title: { id: 'Sertifikasi Web Accessibility', en: 'Web Accessibility Certification' } as L,
 				org: 'Placeholder Institute',
+				logo: '',
 				desc: {
 					id: 'Praktik WCAG, semantik HTML, dan pengujian dengan screen reader.',
 					en: 'WCAG practice, semantic HTML, and screen reader testing.',
