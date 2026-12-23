@@ -23,6 +23,7 @@ export const labels = {
 export const site = {
 	name: 'Fariskha Agustino Farendra',
 	initials: 'FAF',
+	siteUrl: 'https://farendraaugust.github.io/fa-portofolio',
 	email: 'fariskhaagustinofarendra@gmail.com',
 	location: { id: 'Tulungagung, Jawa Timur', en: 'Tulungagung, East Java' } as L,
 	role: { id: 'Web & Mobile Developer · DevOps', en: 'Web & Mobile Developer · DevOps' } as L,

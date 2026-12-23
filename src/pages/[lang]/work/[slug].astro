@@ -21,7 +21,7 @@ const index = site.work.projects.indexOf(project);
 const next = site.work.projects[(index + 1) % site.work.projects.length];
 ---
 
-<Layout lang={lang} title={`${t(project.title, lang)} — ${site.name}`} description={t(project.desc, lang)}>
+<Layout lang={lang} title={`${t(project.title, lang)} — ${site.name}`} description={t(project.desc, lang)} type="article">
 	<Nav lang={lang} home={false} />
 
 	<main class="relative z-[1] pt-[132px]" id="top">
